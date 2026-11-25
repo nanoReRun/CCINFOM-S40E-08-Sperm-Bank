@@ -1,2 +1,2 @@
-CREATE DATABASE IF NOT EXISTS projectname;
-USE projectname;
+CREATE DATABASE IF NOT EXISTS spermbank;
+USE spermbank;
