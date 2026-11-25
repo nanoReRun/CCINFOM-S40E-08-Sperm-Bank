@@ -11,27 +11,27 @@ SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,N
 -- -----------------------------------------------------
 -- Schema mydb
 -- -----------------------------------------------------
-CREATE SCHEMA IF NOT EXISTS `sperminal` DEFAULT CHARACTER SET utf8 ;
-USE `sperminal` ;
+CREATE SCHEMA IF NOT EXISTS `mydb` DEFAULT CHARACTER SET utf8 ;
+USE `mydb` ;
 
 -- -----------------------------------------------------
 -- Table `mydb`.`donor_profiles`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `mydb`.`donor_profiles` (
   `donor_id` INT NOT NULL,
-  `name` VARCHAR(45) NULL,
-  `ancestry` VARCHAR(45) NULL,
-  `ethnicity` VARCHAR(45) NULL,
-  `hair_color` VARCHAR(45) NULL,
-  `height_cm` DECIMAL(5,2) NULL,
-  `complexion` VARCHAR(45) NULL,
-  `hair_texture` VARCHAR(45) NULL,
-  `eye_color` VARCHAR(45) NULL,
-  `weight_kg` DECIMAL(5,2) NULL,
-  `cmv_status` ENUM('Positive', 'Negative') NULL,
-  `family_limit` INT NULL,
-  `blood_type` VARCHAR(3) NULL,
-  `birthdate` DATE NULL,
+  `name` VARCHAR(45) NOT NULL,
+  `ancestry` VARCHAR(45) NOT NULL,
+  `ethnicity` VARCHAR(45) NOT NULL,
+  `hair_color` VARCHAR(45) NOT NULL,
+  `height_cm` DECIMAL(5,2) NOT NULL,
+  `complexion` VARCHAR(45) NOT NULL,
+  `hair_texture` VARCHAR(45) NOT NULL,
+  `eye_color` VARCHAR(45) NOT NULL,
+  `weight_kg` DECIMAL(5,2) NOT NULL,
+  `cmv_status` ENUM('Positive', 'Negative') NOT NULL,
+  `family_limit` INT NOT NULL,
+  `blood_type` VARCHAR(3) NOT NULL,
+  `birthdate` DATE NOT NULL,
   PRIMARY KEY (`donor_id`))
 ENGINE = InnoDB;
 
@@ -41,9 +41,9 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `mydb`.`medical_histories` (
   `donor_id` INT NOT NULL,
-  `sex` ENUM('M', 'F') NULL,
-  `maternal_ancestry` VARCHAR(45) NULL,
-  `paternal_ancestry` VARCHAR(45) NULL,
+  `sex` ENUM('M', 'F') NOT NULL,
+  `maternal_ancestry` VARCHAR(45) NOT NULL,
+  `paternal_ancestry` VARCHAR(45) NOT NULL,
   `allergies` VARCHAR(45) NULL,
   `surgeries` VARCHAR(45) NULL,
   PRIMARY KEY (`donor_id`),
@@ -62,10 +62,10 @@ ENGINE = InnoDB;
 CREATE TABLE IF NOT EXISTS `mydb`.`sperm_vials` (
   `donation_id` INT NOT NULL,
   `donor_id` INT NOT NULL,
-  `donation_date` DATE NULL,
-  `sperm_motility` VARCHAR(45) NULL,
-  `sperm_concentration` DECIMAL(13,2) NULL,
-  `volume` DECIMAL(13,2) NULL,
+  `donation_date` DATE NOT NULL,
+  `sperm_motility` VARCHAR(45) NOT NULL,
+  `sperm_concentration` DECIMAL(13,2) NOT NULL,
+  `volume` DECIMAL(13,2) NOT NULL,
   PRIMARY KEY (`donation_id`),
   INDEX `fk_sperm_vials_donor_profiles1_idx` (`donor_id` ASC) VISIBLE,
   CONSTRAINT `fk_sperm_vials_donor_profiles1`
@@ -81,9 +81,9 @@ ENGINE = InnoDB;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `mydb`.`recipients` (
   `recipient_id` INT NOT NULL,
-  `name` VARCHAR(45) NULL,
-  `sex` VARCHAR(45) NULL,
-  `relationship_status` VARCHAR(45) NULL,
+  `name` VARCHAR(45) NOT NULL,
+  `sex` VARCHAR(45) NOT NULL,
+  `relationship_status` VARCHAR(45) NOT NULL,
   PRIMARY KEY (`recipient_id`))
 ENGINE = InnoDB;
 
@@ -95,9 +95,9 @@ CREATE TABLE IF NOT EXISTS `mydb`.`sperm_requests` (
   `request_id` INT NOT NULL,
   `recipient_id` INT NOT NULL,
   `donor_id` INT NOT NULL,
-  `insemination_type` ENUM('IUI', 'ICI') NULL,
-  `status` ENUM('ongoing', 'fulfilled') NULL,
-  `request_date` VARCHAR(45) NULL,
+  `insemination_type` ENUM('IUI', 'ICI') NOT NULL,
+  `status` ENUM('ongoing', 'fulfilled') NOT NULL,
+  `request_date` VARCHAR(45) NOT NULL,
   `fulfillment_date` DATE NULL,
   PRIMARY KEY (`request_id`),
   INDEX `fk_sperm_requests_donor_profiles1_idx` (`donor_id` ASC) VISIBLE,
