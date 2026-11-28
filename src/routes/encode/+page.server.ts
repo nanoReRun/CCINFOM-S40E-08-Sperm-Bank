@@ -6,7 +6,7 @@ export const actions = {
     submitDonor: async ({ request }) => {
         const data = await request.formData();
 
-        console.log(data);
+        // console.log(data);
 
         // insert into donor_profiles
         const donor_profile_query: string = "INSERT INTO donor_profiles " +
@@ -88,6 +88,29 @@ export const actions = {
             // bulk insert
             await db.query(surgeries_query, [surgery_rows]);
         }
+
+    },
+
+    submitRecipient: async ({ request }) => {
+        const data = await request.formData();
+
+        console.log(data);
+
+        // insert into donor_profiles
+        const donor_profile_query: string = "INSERT INTO recipients " +
+            "(first_name, middle_name, last_name, gender, relationship_status, is_deleted) " +
+            "VALUES(?, ?, ?, ?, ?, ?);";
+
+        const [donor_profile_result] = await db.query<ResultSetHeader>(donor_profile_query, [
+                data.get("first_name"),
+                data.get("middle_name"),
+                data.get("last_name"),
+                data.get("gender"),
+                data.get("relationship_status"),
+                false
+            ]
+        );
+
 
     },
 } satisfies Actions;

@@ -2,7 +2,7 @@
 </script>
 
 <!-- TODO: match names to that of the database columns -->
-<form method="POST">
+<form method="POST" action="?/submitRecipient">
 	<!-- learnign attributes for the first time lol dumping my notes here -->
 	<!--
         label
