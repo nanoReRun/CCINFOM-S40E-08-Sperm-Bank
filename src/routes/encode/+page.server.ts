@@ -2,6 +2,30 @@ import { db } from '#lib/server/db.ts';
 import type { ResultSetHeader } from "mysql2";
 import type { PageServerLoad, Actions } from './$types';
 
+// pre-load
+export async function load() {
+    try {
+        let donor_results = await(db.query('SELECT * FROM donor_profiles')
+            .then(function ([rows, fields]) { // must do due to serialization issues idk
+                return rows;
+            }));
+        let recipient_results = await(db.query('SELECT * FROM recipients')
+            .then(function ([rows, fields]) { // must do due to serialization issues idk
+                return rows;
+            }));
+        return {
+            data: {
+                donors: donor_results,
+                recipients: recipient_results
+            }
+        };
+    } catch (error) {
+        console.error('OHHH NNNNOOOOOO WE HAD AN ERROR LOADIIIINNNGGG');
+        console.error(error);
+        return error;
+    }
+}
+
 export const actions = {
     submitDonor: async ({ request }) => {
         const data = await request.formData();
@@ -94,8 +118,6 @@ export const actions = {
     submitRecipient: async ({ request }) => {
         const data = await request.formData();
 
-        console.log(data);
-
         // insert into donor_profiles
         const donor_profile_query: string = "INSERT INTO recipients " +
             "(first_name, middle_name, last_name, gender, relationship_status, is_deleted) " +
@@ -107,6 +129,50 @@ export const actions = {
                 data.get("last_name"),
                 data.get("gender"),
                 data.get("relationship_status"),
+                false
+            ]
+        );
+
+
+    },
+
+    submitVial: async ({ request }) => {
+        const data = await request.formData();
+
+        // insert into donor_profiles
+        const donor_profile_query: string = "INSERT INTO sperm_vials " +
+            "(donor_id, donation_date, sperm_motility, sperm_concentration, volume, is_deleted) " +
+            "VALUES(?, ?, ?, ?, ?, ?);";
+
+        const [donor_profile_result] = await db.query<ResultSetHeader>(donor_profile_query, [
+                data.get("donor_id"),
+                data.get("donation_date"),
+                data.get("sperm_motility"),
+                data.get("sperm_concentration"),
+                data.get("volume"),
+                false
+            ]
+        );
+
+
+    },
+
+    submitRequest: async ({ request }) => {
+        const data = await request.formData();
+
+        console.log(data);
+
+        // insert into donor_profiles
+        const donor_profile_query: string = "INSERT INTO sperm_requests " +
+            "(recipient_id, donor_id, insemination_type, status, request_date, is_deleted) " +
+            "VALUES(?, ?, ?, ?, ?, ?);";
+
+        const [donor_profile_result] = await db.query<ResultSetHeader>(donor_profile_query, [
+                data.get("recipient_id"),
+                data.get("donor_id"),
+                data.get("insemination_type"),
+                "ongoing",
+                data.get("request_date"),
                 false
             ]
         );
