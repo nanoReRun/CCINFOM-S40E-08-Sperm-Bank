@@ -167,8 +167,12 @@
 		<button onclick={() => form_step--}>Back</button>
 
 		<div>
-			<label for="sex">Sex</label><br />
-			<input required type="text" id="sex" name="sex" />
+			<label for="cmv-status">CMV Status</label><br />
+			<select required id="cmv-status" name="cmv_status">
+				<option value="">--Choose an option--</option>
+				<option value="positive">Positive</option>
+				<option value="negative">Negative</option>
+			</select>
 		</div>
 
 		<div>

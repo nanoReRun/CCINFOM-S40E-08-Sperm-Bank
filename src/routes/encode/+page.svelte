@@ -16,6 +16,8 @@
 	let current_input_type = $state(INPUT_T.PENDING);
 </script>
 
+<a href="../">Back</a><br />
+
 <button onclick={() => (current_input_type = INPUT_T.DONOR)}>
 	Sperm Donor and Medical History
 </button>
