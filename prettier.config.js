@@ -1,11 +1,12 @@
 /** @type {import("prettier").Config} */
 const config = {
-	useTabs: true,
-	singleQuote: true,
-	trailingComma: 'none',
-	printWidth: 100,
-	plugins: ['prettier-plugin-svelte'],
-	overrides: [{ files: '*.svelte', options: { parser: 'svelte' } }]
+    semi: true,
+    singleQuote: true,
+    tabWidth: 4,
+    useTabs: false,
+    trailingComma: 'none',
+    plugins: ['prettier-plugin-svelte'],
+    overrides: [{ files: ['*.svelte', '*.?s'], options: { parser: 'svelte' } }]
 };
 
 export default config;
