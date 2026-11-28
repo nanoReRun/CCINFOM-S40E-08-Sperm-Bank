@@ -4,7 +4,7 @@
 
     let { data } = $props();
 
-    console.log(data); // you NEED this to access the server load function's return
+    // console.log(data); // you NEED this to access the server load function's return
 </script>
 
 <a href="../">Back</a>
