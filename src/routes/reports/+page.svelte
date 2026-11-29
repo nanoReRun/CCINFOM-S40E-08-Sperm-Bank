@@ -13,14 +13,14 @@
 <a href="../">Back</a><br />
 
 <button onclick={() => (current_input_type = INPUT_T.DONATIONS)}>
-    Donations
+    donations
 </button>
 <button onclick={() => (current_input_type = INPUT_T.REQUESTS)}>
-    Requests
+    requests
 </button>
 
 <div class="container">
-    {#each donations.data as row}
+    {#each donations as row}
         <div>{row.donor_id}</div>
         <div>
             {row.first_name}
@@ -29,16 +29,16 @@
                 : row.middle_name + ' '}{row.last_name}
         </div>
         <div>{row.gender}</div>
-        <div>{row.COUNT(donation_id)}</div>
-        <div>{row.SUM(volume)}</div>
-        <div>{row.AVG(volume)}</div>
-        <div>{row.AVG(sperm_motility)}</div>
-        <div>{row.AVG(sperm_concentration)}</div>
+        <div>{COUNT(row.donation_id)}</div>
+        <div>{SUM(row.volume)}</div>
+        <div>{AVG(row.volume)}</div>
+        <div>{AVG(row.sperm_motility)}</div>
+        <div>{AVG(row.sperm_concentration)}</div>
     {/each}
 </div>
 
 <div class="container">
-    {#each requests.data as row}
+    {#each requests as row}
         <div>{row.donor_id}</div>
         <div>
             {row.first_name}
@@ -46,6 +46,10 @@
                 ? ''
                 : row.middle_name + ' '}{row.last_name}
         </div>
+        <div>{COUNT(row.request_id)}</div>
+        <div>{COUNT(row.insemination_type = ICI)}</div>
+        <div>{COUNT(row.insemination_type = IUI)}</div>
+        <div>{COUNT(row.insemination_type = IVF)}</div>
     {/each}
 </div>
 
