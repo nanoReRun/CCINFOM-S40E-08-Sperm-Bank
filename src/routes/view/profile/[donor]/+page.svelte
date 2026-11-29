@@ -3,6 +3,8 @@
 
     let { data } = $props();
     let donor = $derived(data.data[0]);
+    let allergies = $derived(data.allergies);
+    let surgeries = $derived(data.surgeries);
 </script>
 
 <a href="../">Back</a><br />
@@ -29,3 +31,23 @@
 <div>Family limit: {donor.family_limit}</div>
 <div>Blood type: {donor.blood_type}</div>
 <div>Birthdate: {new Date(donor.birthdate).toLocaleDateString('en-CA')}</div>
+<hr />
+
+<h2>Medical History:</h2>
+<div>Sex: {donor.sex}</div>
+<div>Maternal Ancestry: {donor.maternal_ancestry}</div>
+<div>Paternal Ancestry: {donor.paternal_ancestry}</div>
+<div>CMV: {donor.sex}</div>
+<hr />
+
+<h2>Allergies:</h2>
+{#each allergies as allergy}
+    <div>{allergy.allergy}</div>
+{/each}
+<hr />
+
+<h2>Surgeries:</h2>
+{#each surgeries as surgery}
+    <div>{surgery.surgery}</div>
+{/each}
+<hr />

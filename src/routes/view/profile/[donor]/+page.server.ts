@@ -1,25 +1,25 @@
 import { db } from '#lib/server/db.ts';
-import pkg from 'mysql2'; // to resolve typenames
 import type { PageServerLoad } from './$types';
 
-const { Types } = pkg;
-// use enum values from fields to look up into Types
-const typeNames = Object.fromEntries(
-  Object.entries(Types).map(([key, value]) => [value, key])
-);
 
 export const load: PageServerLoad = async ({ params }) => {
-    try {
-        let [results, fields] = await db.query('SELECT * FROM donor_profiles WHERE donor_id = ' + params.donor);
-        let colmap = Object.fromEntries(
-          fields.map(f => [f.name, typeNames[f.type ?? 0]]
-        ));
+    const donor_id = params.donor;
 
-        console.log(colmap)
+    try {
+        let [donor_results, fields] = await db.query(
+            'SELECT * FROM donor_profiles dp JOIN medical_histories mh on dp.donor_id = mh.donor_id ' +
+            'WHERE dp.donor_id = ' + donor_id);
+
+        let [allergies_results, afields] = await db.query(
+            "SELECT * FROM allergies WHERE donor_id = " + donor_id);
+
+        let [surgeries_results, sfields] = await db.query(
+            "SELECT * FROM allergies WHERE donor_id = " + donor_id);
 
         return {
-            data: results,
-            fields: colmap
+            data: donor_results,
+            allergies: allergies_results,
+            surgeries: surgeries_results
         };
     } catch (error) {
         console.error('OHHH NNNNOOOOOO WE HAD AN ERROR LOADIIIINNNGGG');
