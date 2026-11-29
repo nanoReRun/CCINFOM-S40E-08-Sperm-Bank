@@ -1,7 +1,7 @@
 <script lang="ts">
     // importing styles
     import '../../global.css';
-    import RecordSelector from '../../components/RecordSelector.svelte';
+    import DropdownSelect from '../../components/DropdownSelect.svelte';
 
     /*
       DEBUGGING
@@ -87,17 +87,9 @@
     <div>
         <p>Donor:</p>
         {#if USE_DEBUG === true}
-            <RecordSelector
-                records={DEBUG_ROWS_D}
-                table_name="donor_profiles"
-                id_name="donor_id"
-            />
+            <DropdownSelect rows={DEBUG_ROWS_D} name="donor_id" />
         {:else}
-            <RecordSelector
-                records={donor_data}
-                table_name="donor_profiles"
-                id_name="donor_id"
-            />
+            <DropdownSelect rows={donor_data} name="donor_id" />
         {/if}
         <br />
     </div>
@@ -105,17 +97,9 @@
     <div>
         <p>Recipient:</p>
         {#if USE_DEBUG === true}
-            <RecordSelector
-                records={DEBUG_ROWS_R}
-                table_name="recipient_profiles"
-                id_name="recipient_id"
-            />
+            <DropdownSelect rows={DEBUG_ROWS_R} name="recipient_id" />
         {:else}
-            <RecordSelector
-                records={recipient_data}
-                table_name="recipient_profiles"
-                id_name="recipient_id"
-            />
+            <DropdownSelect rows={recipient_data} name="recipient_id" />
         {/if}
         <br />
 
@@ -124,7 +108,7 @@
 
     <div>
         <label for="insemination-type">Insemination Type</label><br />
-        <select required donor_id="insemination-type" name="insemination_type">
+        <select required id="insemination-type" name="insemination_type">
             <option value="">--Choose an option--</option>
             <option value="ici">ICI</option>
             <option value="iui">IUI</option>
@@ -136,13 +120,8 @@
 
     <div>
         <label for="request-date">Request Date</label><br />
-        <input
-            required
-            type="date"
-            donor_id="request-date"
-            name="request_date"
-        />
+        <input required type="date" id="request-date" name="request_date" />
     </div>
 
-    <input required type="submit" donor_id="submit_request" value="Submit" />
+    <input required type="submit" id="submit_request" value="Submit" />
 </form>

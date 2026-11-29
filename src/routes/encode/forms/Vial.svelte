@@ -1,7 +1,7 @@
 <script lang="ts">
     // importing styles
     import '../../global.css';
-    import RecordSelector from '../../components/RecordSelector.svelte';
+    import DropdownSelect from '../../components/DropdownSelect.svelte';
 
     /*
       DEBUGGING
@@ -87,7 +87,7 @@
         label
             for: matches the donor_id of an input
         input
-            required type: self explanatory
+         type: self explanatory
             donor_id: uniquely identifies the input (duh)
             name: the variable the input will be saved into
                 not unqiue, can assign multiple inputs to one variable
@@ -99,30 +99,17 @@
         <p>Donor:</p>
 
         <!-- if debug, use sample data. otherwise, use actual data -->
-        {#if USE_DEBUG === true}
-            <RecordSelector
-                records={DEBUG_ROWS}
-                table_name="donor_profiles"
-                id_name="donor_id"
-            />
+        {#if USE_DEBUG}
+            <DropdownSelect rows={DEBUG_ROWS} name="donor_id" />
         {:else}
-            <RecordSelector
-                records={donor_data}
-                table_name="donor_profiles"
-                id_name="donor_id"
-            />
+            <DropdownSelect rows={donor_data} name="donor_id" />
         {/if}
         <br />
     </div>
 
     <div>
         <label for="donation-date">Donation Date</label><br />
-        <input
-            required
-            type="date"
-            id="donation-date"
-            name="donation_date"
-        />
+        <input required type="date" id="donation-date" name="donation_date" />
     </div>
 
     <div>
@@ -141,7 +128,6 @@
             >Sperm Concentration (in million/mL)</label
         ><br />
         <input
-            required
             type="number"
             id="sperm-concentration"
             name="sperm_concentration"
