@@ -1,7 +1,7 @@
 <script>
     // import all report types
-    import Donations from './reports/Donations.svelte';
-    import Requests from './reports/Requests.svelte';
+    import Donations from './Donations';
+    import Requests from './Requests';
 
     const INPUT_T = {
         PENDING: 'pending',
@@ -13,3 +13,12 @@
 
     let { data } = $props(); // sql results from server
 </script>
+
+<a href="../">Back</a><br />
+
+<button onclick={() => (current_input_type = INPUT_T.DONATIONS)}>
+    Donations
+</button>
+<button onclick={() => (current_input_type = INPUT_T.REQUESTS)}>
+    Requests
+</button>
