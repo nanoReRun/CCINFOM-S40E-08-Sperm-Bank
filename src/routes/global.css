@@ -1,5 +1,13 @@
 .scrollable {
-	max-width: 50vw;
-	max-height: 10vh;
-	overflow-y: auto;
+    max-height: 65vh;
+    overflow-y: auto;
+}
+
+.cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 15px;
+    padding: 0.5rem;
+    outline: 1px solid black;
 }
