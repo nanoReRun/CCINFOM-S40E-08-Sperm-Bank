@@ -37,7 +37,7 @@
 <div>Sex: {donor.sex}</div>
 <div>Maternal Ancestry: {donor.maternal_ancestry}</div>
 <div>Paternal Ancestry: {donor.paternal_ancestry}</div>
-<div>CMV: {donor.sex}</div>
+<div>CMV: {donor.cmv_status}</div>
 <hr />
 
 <h2>Allergies:</h2>
