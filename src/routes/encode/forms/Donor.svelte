@@ -104,7 +104,6 @@
             <label for="weight">Weight (in kg)</label><br />
             <input required type="number" id="weight" name="weight" />
         </div>
-        -->
 
         <!-- taken from https://dermnetnz.org/topics/skin-phototype -->
         <div>

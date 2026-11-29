@@ -11,7 +11,7 @@
 </script>
 
 {#if type === 'DATE'}
-    {new Date(cell).toLocaleDateString('en-CA')}
+    {cell !== null ? new Date(cell).toLocaleDateString('en-CA') : 'N/A'}
 {:else}
     <!-- Make first letter uppercase then replace all underscores with spaces-->
     {readable_str(cell)}

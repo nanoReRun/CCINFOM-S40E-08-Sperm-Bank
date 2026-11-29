@@ -120,7 +120,7 @@
         <input
             required
             type="date"
-            donor_id="donation-date"
+            id="donation-date"
             name="donation_date"
         />
     </div>
@@ -131,7 +131,7 @@
         <input
             required
             type="number"
-            donor_id="sperm-motility"
+            id="sperm-motility"
             name="sperm_motility"
         />
     </div>
@@ -143,15 +143,15 @@
         <input
             required
             type="number"
-            donor_id="sperm-concentration"
+            id="sperm-concentration"
             name="sperm_concentration"
         />
     </div>
 
     <div>
         <label for="volume">Volume in vial (in mL)</label><br />
-        <input required type="number" donor_id="volume" name="volume" />
+        <input required type="number" id="volume" name="volume" />
     </div>
 
-    <input required type="submit" donor_id="submit_vial" value="Submit" />
+    <input required type="submit" id="submit_vial" value="Submit" />
 </form>

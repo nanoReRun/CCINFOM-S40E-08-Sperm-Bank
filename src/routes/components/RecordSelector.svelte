@@ -1,14 +1,15 @@
 <script lang="ts">
     import Row from './Row.svelte';
+    import '../global.css';
     let { resultset, table_name, id_name } = $props();
 
     // separating records and fields
     let records = $derived(resultset.data);
     let fields = $derived(resultset.fields);
 
-    const cols = $derived(Object.keys(records[0]).length + 1);
+    let cols = $derived(Object.keys(fields).length + 1);
 
-    // console.log(records);
+    $inspect(records);
 
     function intoHeader(names: string[]) {
         names.pop();
@@ -36,6 +37,8 @@
 
             <!-- make link clickable if it is for donor_profiles -->
             <Row {row} {fields} />
+        {:else}
+            wtf
         {/if}
     {/each}
 </div>
