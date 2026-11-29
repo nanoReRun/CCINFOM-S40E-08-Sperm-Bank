@@ -33,7 +33,7 @@
         loadTable('donor_profiles');
     }}
 >
-    Sperm Donor and Medical History
+    Sperm Donor
 </button>
 <button
     onclick={() => {

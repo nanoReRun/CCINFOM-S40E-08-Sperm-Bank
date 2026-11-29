@@ -21,7 +21,7 @@
 <a href="../">Back</a><br />
 
 <button onclick={() => (current_input_type = INPUT_T.DONOR)}>
-    Sperm Donor
+    Sperm Donor and Medical History
 </button>
 <button onclick={() => (current_input_type = INPUT_T.VIAL)}>
     Sperm Vial
