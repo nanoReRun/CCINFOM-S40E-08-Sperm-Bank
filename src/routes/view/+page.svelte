@@ -5,13 +5,15 @@
     import Vial from './views/Vial.svelte';
     import Request from './views/Request.svelte';
     import Recipient from './views/Recipient.svelte';
+    import MedicalHistories from './views/MedicalHistories.svelte';
 
     const INPUT_T = {
         PENDING: 'pending',
         DONOR: 'donor',
         VIAL: 'vial',
         REQUEST: 'request',
-        RECIPIENT: 'recipient'
+        RECIPIENT: 'recipient',
+        MEDICAL: 'medical'
     };
 
     let current_input_type = $state(INPUT_T.PENDING);
@@ -57,6 +59,14 @@
 >
     Recipient
 </button>
+<button
+    onclick={() => {
+        current_input_type = INPUT_T.MEDICAL;
+        loadTable('medical_histories');
+    }}
+>
+    Medical Histories
+</button>
 
 <p>Type: {current_input_type}</p>
 
@@ -70,4 +80,6 @@
     <Request request_data={record_data} />
 {:else if current_input_type === INPUT_T.RECIPIENT}
     <Recipient recipient_data={record_data} />
+{:else if current_input_type === INPUT_T.MEDICAL}
+    <MedicalHistories mh_data={record_data} />
 {/if}
