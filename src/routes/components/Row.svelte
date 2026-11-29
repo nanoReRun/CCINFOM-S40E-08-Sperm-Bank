@@ -8,7 +8,7 @@
 
     function getHyperlink() {
         if (col_names[0] === 'donor_id') {
-            return './profile/' + row_data[0];
+            return './view/profile/' + row_data[0];
         }
         return '';
     }
