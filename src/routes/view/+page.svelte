@@ -1,5 +1,6 @@
 <script lang="ts">
     import { goto } from '$app/navigation';
+
     // import all form types
     import Donor from './views/Donor.svelte';
     import Vial from './views/Vial.svelte';
@@ -17,10 +18,12 @@
     };
 
     let current_input_type = $state(INPUT_T.PENDING);
+    let current_table = $state('');
     let data = $props();
     let record_data = $derived(data);
 
     async function loadTable(table_name: string) {
+        current_table = table_name;
         await goto('?table_name=' + table_name);
     }
 </script>
@@ -72,14 +75,47 @@
 
 <br /><br />
 
-{#if current_input_type === INPUT_T.DONOR}
-    <Donor donor_data={record_data} />
-{:else if current_input_type === INPUT_T.VIAL}
-    <Vial vial_data={record_data} />
-{:else if current_input_type === INPUT_T.REQUEST}
-    <Request request_data={record_data} />
-{:else if current_input_type === INPUT_T.RECIPIENT}
-    <Recipient recipient_data={record_data} />
-{:else if current_input_type === INPUT_T.MEDICAL}
-    <MedicalHistories mh_data={record_data} />
-{/if}
+<!-- Kel note: improve this so -->
+<form method="POST">
+    <input type="hidden" name="table_name" value={current_table} />
+
+    {#if current_input_type === INPUT_T.DONOR}
+        <Donor donor_data={record_data} />
+    {:else if current_input_type === INPUT_T.VIAL}
+        <Vial vial_data={record_data} />
+    {:else if current_input_type === INPUT_T.REQUEST}
+        <Request request_data={record_data} />
+    {:else if current_input_type === INPUT_T.RECIPIENT}
+        <Recipient recipient_data={record_data} />
+    {/if}
+
+    
+    {#if current_input_type !== INPUT_T.PENDING}
+        <br />
+        <input name="field" placeholder="column to update" />
+        <input name="value" placeholder="new value" />
+
+        <!-- Kel note: Brute-forced.... -->
+        {#if current_input_type === INPUT_T.DONOR}
+            <button formaction="?/updateDonor">Update selected</button> 
+        {:else if current_input_type === INPUT_T.VIAL}
+            <button formaction="?/updateVial">Update selected</button>
+        {:else if current_input_type === INPUT_T.REQUEST}
+            <button formaction="?/updateRequest">Update selected</button>
+        {:else if current_input_type === INPUT_T.RECIPIENT}
+            <button formaction="?/updateRecipient">Update selected</button>
+        {/if}
+        
+
+        <button
+            formaction="?/delete"
+            onclick={(e) => {
+                if (!confirm('Delete the selected records?')) // "I changed my mind" prevention
+                    e.preventDefault();
+            }}
+        > Delete selected
+        </button>
+
+        {#if data.form?.error}<p>{data.form.error}</p>{/if}
+    {/if}
+</form>
