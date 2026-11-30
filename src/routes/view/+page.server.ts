@@ -439,7 +439,7 @@ export const actions = {
         const id_col_name = String(data.get('id_col_name') ?? '');
         const ids = data.getAll('ids').map(String).filter(Boolean);
 
-        if (ids.length <= 0)
+        if (ids.length <= 0 || id_col_name == '' || table_name == '')
             return;
 
         await db.query("UPDATE ?? " +

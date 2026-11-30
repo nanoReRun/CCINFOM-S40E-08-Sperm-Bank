@@ -7,6 +7,7 @@
     import Request from './views/Request.svelte';
     import Recipient from './views/Recipient.svelte';
     import MedicalHistories from './views/MedicalHistories.svelte';
+    import UpdateDelete from './UpdateDelete.svelte';
 
     const INPUT_T = {
         PENDING: 'pending',
@@ -29,15 +30,6 @@
         page.url.searchParams.get('table_name') ?? 'pending'
     );
     let current_table = $state('');
-
-    // i should really use regex for this
-    function getPreviousQueries() {
-        return page.url.searchParams
-            .toString()
-            .replaceAll('updateRows=', '')
-            .replaceAll('deleteRows=', '')
-            .replaceAll('&%2F', '');
-    }
 
     async function loadTable(table_name: string) {
         current_table = table_name;
@@ -105,33 +97,7 @@
 {/if}
 
 {#if current_input_type !== INPUT_T.PENDING}
-    <form id="bulk-form" method="POST">
-        <input type="hidden" name="table_name" value={current_table} />
-        <!-- assume first field key is the primary key -->
-        <input type="hidden" name="id_col_name" value={field_keys[0]} />
+    <UpdateDelete {current_table} {field_keys} />
 
-        <select id="field-select" name="field">
-            <option value="">--Column to update--</option>
-            {#each field_keys as col}
-                <option value={col}>{col}</option>
-            {/each}
-        </select>
-
-        <input name="value" placeholder="new value" />
-
-        <button formaction="?{getPreviousQueries()}&/updateRows"
-            >Update selected</button
-        >
-        <button
-            formaction="?{getPreviousQueries()}&/deleteRows"
-            onclick={(e) => {
-                if (!confirm('Delete the selected records?'))
-                    e.preventDefault();
-            }}
-        >
-            Delete selected
-        </button>
-
-        {#if props.form?.error}<p>{props.form.error}</p>{/if}
-    </form>
+    {#if props.form?.error}<p>{props.form.error}</p>{/if}
 {/if}
