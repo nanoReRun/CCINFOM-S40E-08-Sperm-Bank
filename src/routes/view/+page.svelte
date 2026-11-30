@@ -18,6 +18,10 @@
 
     let props = $props();
     let record_data = $derived(props);
+	let field_keys = $derived(
+		Object.keys(record_data?.data?.fields ?? record_data?.fields ?? {})
+        .filter((col) => col !== 'is_deleted')
+	);
 
     let current_input_type = $state(INPUT_T.PENDING);
     let current_table = $state('');
@@ -83,8 +87,8 @@
         <Request request_data={record_data} />
     {:else if current_input_type === INPUT_T.RECIPIENT}
         <Recipient recipient_data={record_data} />
-    <!-- {:else if current_input_type === INPUT_T.MEDICAL}
-        <MedicalHistories medical_histories={record_data} /> Hi Alex over here -->
+    {:else if current_input_type === INPUT_T.MEDICAL}
+        <MedicalHistories mh_data={record_data} />
     {/if}
 
     <!-- Need help refactoring this -->
@@ -93,7 +97,12 @@
             <input type="hidden" name="table_name" value={current_table} />
 
             <br />
-            <input name="field" placeholder="column to update" />
+            <select id="field-select" name="field" required>
+				<option value="">--Column to update--</option>
+				{#each field_keys as col}
+					<option value={col}>{col}</option>
+				{/each}
+			</select>
             <input name="value" placeholder="new value" />
 
             {#if current_input_type === INPUT_T.DONOR}
