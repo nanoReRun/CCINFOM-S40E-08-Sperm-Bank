@@ -2,28 +2,35 @@ import { db } from '#lib/server/db.ts';
 
 export async function load() {
     try {
+        const date1 = 'start_date';
+        const date2 = 'end_date';
         const [donations, requests] = await Promise.all([
             db.query(
-                `SELECT D.donor_id, D.name, D.gender, 
-                COUNT(DISTINCT S.donation_id), SUM(S.volume), 
-                AVG(S.volume), AVG(S.sperm_motility), AVG(S.sperm_concentration) 
+                `SELECT D.donor_id, D.first_name, D.middle_name, D.last_name, D.gender, 
+                COUNT(DISTINCT S.donation_id) AS total_donations, 
+                SUM(S.volume) AS total_volume, 
+                AVG(S.volume) AS average_volume, 
+                AVG(S.sperm_motility) AS average_sperm_motility, 
+                AVG(S.sperm_concentration) AS average_sperm_concentration 
                 FROM donor_profiles D 
                 JOIN sperm_vials S 
                 ON D.donor_id = S.donor_id 
-                WHERE S.donation_date BETWEEN date_1 AND date_2
-                GROUP BY D.donor_id`
+                WHERE S.donation_date BETWEEN ? AND ?
+                GROUP BY D.donor_id`,
+                [date1, date2]
             ),
             db.query(
-                `SELECT D. donor_id, D.name, 
-                COUNT(DISTINCT R.request_id), 
-                COUNT(CASE WHEN R.insemination_type = 'ICI' THEN 1 END), 
-                COUNT(CASE WHEN R.insemination_type = 'IUI' THEN 1), 
-                COUNT(CASE WHEN R.insemination_type = 'IVF' THEN 1) 
+                `SELECT D.donor_id, D.first_name, D.middle_name, D.last_name, 
+                COUNT(DISTINCT R.request_id) AS total_requests, 
+                COUNT(CASE WHEN R.insemination_type = 'ici' THEN 1 END) AS total_ici, 
+                COUNT(CASE WHEN R.insemination_type = 'iui' THEN 1 END) AS total_iui, 
+                COUNT(CASE WHEN R.insemination_type = 'ivf' THEN 1 END) AS total_ivf 
                 FROM donor_profiles D 
                 JOIN sperm_requests R 
                 ON D.donor_id = R.donor_id 
-                WHERE R.fulfillment_date IS NOT NULL AND R.fulfillment_date BETWEEN date_1 AND date_2 
-                GROUP BY D.name, D.donor_id`
+                WHERE R.fulfillment_date IS NOT NULL AND R.fulfillment_date BETWEEN ? AND ? 
+                GROUP BY D.name, D.donor_id`,
+                [date1, date2]
             )
         ]);
         return {
