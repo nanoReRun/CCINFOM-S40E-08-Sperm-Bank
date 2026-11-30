@@ -1,6 +1,6 @@
 import { db } from '#lib/server/db.ts';
 import pkg from 'mysql2'; // to resolve typenames
-// import { fail } from '@sveltejs/kit'
+import { fail } from '@sveltejs/kit';
 import type { PageServerLoad, Actions } from './$types';
 
 const { Types } = pkg;
@@ -460,7 +460,7 @@ export const actions = {
 
         await db.query("UPDATE sperm_vials "+
                         "SET ?? = " + "? WHERE " +
-                        "donor_id IN (?)",
+                        "donation_id IN (?)",
                         [
                         field,
                         value,
