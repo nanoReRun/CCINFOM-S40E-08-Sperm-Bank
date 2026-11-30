@@ -431,129 +431,41 @@ function getIds(formData: FormData) {
 
 /* TODO: Yoooo pls refactor u */
 export const actions = {
-    updateDonor: async ({ request }) => {
+    updateRows: async ({ request }) => {
         const data = await request.formData();
 
         const field = String(data.get('field') ?? '');
         const value = String(data.get('value') ?? '');
+        const table_name = String(data.get('table_name') ?? '');
+        const id_col_name = String(data.get('id_col_name') ?? '');
         const ids = data.getAll('ids').map(String).filter(Boolean);
 
-        await db.query("UPDATE donor_profiles "+
-            "SET ?? = " + "? WHERE " +
-            "donor_id IN (?)",
-            [
-            field,
-            value,
-            ids
-            ])
-
-
-    },    //await request.formData();
-
-    updateVial: async ({ request }) => {
-        const data = await request.formData();
-
-        const field = String(data.get('field') ?? '');
-        const value = String(data.get('value') ?? '');
-        const ids = data.getAll('ids').map(String).filter(Boolean);
-
-        await db.query("UPDATE sperm_vials "+
+        await db.query("UPDATE ?? " +
                         "SET ?? = " + "? WHERE " +
-                        "donation_id IN (?)",
+                        "??" + " IN (?)",
                         [
+                        table_name,
                         field,
                         value,
+                        id_col_name,
                         ids
                         ])
 
     },
 
-    updateRecipient: async ({ request }) => {
+    deleteRows: async ({ request }) => {
         const data = await request.formData();
 
-        const field = String(data.get('field') ?? '');
-        const value = String(data.get('value') ?? '');
+        const table_name = String(data.get('table_name') ?? '');
+        const id_col_name = String(data.get('id_col_name') ?? '');
         const ids = data.getAll('ids').map(String).filter(Boolean);
 
-        await db.query("UPDATE recipients "+
-                        "SET ?? = " + "? WHERE " +
-                        "recipient_id IN (?)",
-                        [
-                        field,
-                        value,
-                        ids
-                        ])
-
-    },
-
-    updateRequest: async ({ request }) => {
-        const data = await request.formData();
-
-        const field = String(data.get('field') ?? '');
-        const value = String(data.get('value') ?? '');
-        const ids = data.getAll('ids').map(String).filter(Boolean);
-
-        await db.query("UPDATE sperm_requests " +
-                        "SET ?? = " + "? WHERE " +
-                        "request_id IN (?)",
-                        [
-                        field,
-                        value,
-                        ids
-                        ])
-
-    },
-
-    deleteDonor: async ({ request }) => {
-        const data = await request.formData();
-        const ids = data.getAll('ids').map(String).filter(Boolean);
-
-        await db.query("UPDATE donor_profiles "+
+        await db.query("UPDATE ?? "+
             "SET is_deleted = " + "1 WHERE " +
-            "donor_id IN (?)",
-            [ ids ])
-
-
-    },    //await request.formData();
-
-    deleteVial: async ({ request }) => {
-        const data = await request.formData();
-        const ids = data.getAll('ids').map(String).filter(Boolean);
-
-        await db.query("UPDATE sperm_vials "+
-            "SET is_deleted = " + "1 WHERE " +
-            "donor_id IN (?)",
-            [ ids ])
-
-
-
-    },
-
-    deleteRecipient: async ({ request }) => {
-        const data = await request.formData();
-        const ids = data.getAll('ids').map(String).filter(Boolean);
-
-        await db.query("UPDATE recipients "+
-            "SET is_deleted = " + "1 WHERE " +
-            "donor_id IN (?)",
-            [ ids ])
-
-
-
-    },
-
-    deleteRequest: async ({ request }) => {
-        const data = await request.formData();
-        const ids = data.getAll('ids').map(String).filter(Boolean);
-
-        await db.query("UPDATE sperm_requests "+
-            "SET is_deleted = " + "1 WHERE " +
-            "donor_id IN (?)",
-            [ ids ])
-
+            "?? IN (?)",
+            [ table_name, id_col_name, ids ])
 
 
     },
 
 } satisfies Actions;
-
