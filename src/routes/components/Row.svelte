@@ -9,19 +9,21 @@
         if (col_names[0] === 'donor_id') {
             return './view/profile/' + row_data[0];
         }
-        return '';
+        return undefined;
     }
 </script>
 
-<a class="grid-row" href={getHyperlink()}>
-    {#each row_data as col, idx}
-        {#if col_names[idx] !== 'is_deleted'}
-            <div class="cell">
-                <ValueClean cell={col} />
-            </div>
-        {/if}
-    {/each}
-</a>
+<div class="grid-row">
+    <a class="grid-row" href={getHyperlink()}>
+        {#each row_data as col, idx}
+            {#if col_names[idx] !== 'is_deleted'}
+                <div class="cell">
+                    <ValueClean cell={col} />
+                </div>
+            {/if}
+        {/each}
+    </a>
+</div>
 
 <style>
     .grid-row {
