@@ -429,8 +429,8 @@ function getIds(formData: FormData) {
     return ids.every(Number.isInteger) ? ids : [];
 }
 
+/* TODO: Yoooo pls refactor u */
 export const actions = {
-    /* TODO: Yoooo pls refactor u */
     updateDonor: async ({ request }) => {
         const data = await request.formData();
 
@@ -503,5 +503,57 @@ export const actions = {
                         ])
 
     },
+
+    deleteDonor: async ({ request }) => {
+        const data = await request.formData();
+        const ids = data.getAll('ids').map(String).filter(Boolean);
+
+        await db.query("UPDATE donor_profiles "+
+            "SET is_deleted = " + "1 WHERE " +
+            "donor_id IN (?)",
+            [ ids ])
+
+
+    },    //await request.formData();
+
+    deleteVial: async ({ request }) => {
+        const data = await request.formData();
+        const ids = data.getAll('ids').map(String).filter(Boolean);
+
+        await db.query("UPDATE sperm_vials "+
+            "SET is_deleted = " + "1 WHERE " +
+            "donor_id IN (?)",
+            [ ids ])
+
+
+
+    },
+
+    deleteRecipient: async ({ request }) => {
+        const data = await request.formData();
+        const ids = data.getAll('ids').map(String).filter(Boolean);
+
+        await db.query("UPDATE recipients "+
+            "SET is_deleted = " + "1 WHERE " +
+            "donor_id IN (?)",
+            [ ids ])
+
+
+
+    },
+
+    deleteRequest: async ({ request }) => {
+        const data = await request.formData();
+        const ids = data.getAll('ids').map(String).filter(Boolean);
+
+        await db.query("UPDATE sperm_requests "+
+            "SET is_deleted = " + "1 WHERE " +
+            "donor_id IN (?)",
+            [ ids ])
+
+
+
+    },
+
 } satisfies Actions;
 

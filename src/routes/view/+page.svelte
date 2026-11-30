@@ -87,6 +87,7 @@
         <MedicalHistories medical_histories={record_data} /> Hi Alex over here -->
     {/if}
 
+    <!-- Need help refactoring this -->
     {#if current_input_type !== INPUT_T.PENDING}
         <form id="bulk-form" method="POST">
             <input type="hidden" name="table_name" value={current_table} />
@@ -97,22 +98,47 @@
 
             {#if current_input_type === INPUT_T.DONOR}
                 <button formaction="?/updateDonor">Update selected</button>
-            {:else if current_input_type === INPUT_T.VIAL}
-                <button formaction="?/updateVial">Update selected</button>
-            {:else if current_input_type === INPUT_T.REQUEST}
-                <button formaction="?/updateRequest">Update selected</button>
-            {:else if current_input_type === INPUT_T.RECIPIENT}
-                <button formaction="?/updateRecipient">Update selected</button>
-            {/if}
-
-            <button
-                formaction="?/delete"
+                <button
+                formaction="?/deleteDonor"
                 onclick={(e) => {
                     if (!confirm('Delete the selected records?')) e.preventDefault();
                 }}
             >
                 Delete selected
             </button>
+            {:else if current_input_type === INPUT_T.VIAL}
+                <button formaction="?/updateVial">Update selected</button>
+                <button
+                formaction="?/deleteVial"
+                onclick={(e) => {
+                    if (!confirm('Delete the selected records?')) e.preventDefault();
+                }}
+            >
+                Delete selected
+            </button>
+            {:else if current_input_type === INPUT_T.REQUEST}
+                <button formaction="?/updateRequest">Update selected</button>
+                <button
+                formaction="?/deleteRequest"
+                onclick={(e) => {
+                    if (!confirm('Delete the selected records?')) e.preventDefault();
+                }}
+            >
+                Delete selected
+            </button>
+            {:else if current_input_type === INPUT_T.RECIPIENT}
+                <button formaction="?/updateRecipient">Update selected</button>
+                <button
+                formaction="?/deleteRecipient"
+                onclick={(e) => {
+                    if (!confirm('Delete the selected records?')) e.preventDefault();
+                }}
+            >
+                Delete selected
+            </button>
+            {/if}
+
+            
 
             {#if props.form?.error}<p>{props.form.error}</p>{/if}
         </form>
