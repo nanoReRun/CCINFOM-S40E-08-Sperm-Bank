@@ -1,6 +1,5 @@
 <script lang="ts">
     import { goto } from '$app/navigation';
-    import { enhance } from '$app/forms';
 
     import Donor from './views/Donor.svelte';
     import Vial from './views/Vial.svelte';
@@ -89,7 +88,7 @@
     {/if}
 
     {#if current_input_type !== INPUT_T.PENDING}
-        <form id="bulk-form" method="POST" use:enhance>
+        <form id="bulk-form" method="POST">
             <input type="hidden" name="table_name" value={current_table} />
 
             <br />

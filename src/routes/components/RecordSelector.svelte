@@ -26,12 +26,12 @@
         {#if row.is_deleted === 0}
             <div class="cell">
                 <input
-                    required
                     type="checkbox"
                     id="data_{row[id_name]}"
-                    name={[id_name]}
+                    name="ids"
                     value={row[id_name]}
                     class="nondata"
+                    form="bulk-form"
                 />
             </div>
 

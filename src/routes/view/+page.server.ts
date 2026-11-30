@@ -434,7 +434,6 @@ export const actions = {
     updateDonor: async ({ request }) => {
         const data = await request.formData();
 
-        const table = String(data.get('table_name') ?? '');
         const field = String(data.get('field') ?? '');
         const value = String(data.get('value') ?? '');
         const ids = data.getAll('ids').map(String).filter(Boolean);
@@ -494,7 +493,7 @@ export const actions = {
         const value = String(data.get('value') ?? '');
         const ids = data.getAll('ids').map(String).filter(Boolean);
 
-        await db.query("UPDATE sperm_requests "+
+        await db.query("UPDATE sperm_requests " +
                         "SET ?? = " + "? WHERE " +
                         "request_id IN (?)",
                         [
