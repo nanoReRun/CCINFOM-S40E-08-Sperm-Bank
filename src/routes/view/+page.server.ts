@@ -37,8 +37,32 @@ async function loadTable(search_filters: URLSearchParams) {
     try {
         let [results, fields] = await db.query(query);
         let colmap = Object.fromEntries(
-          fields.map(f => [f.name, typeNames[f.type ?? 0]]
-        ));
+          fields.map(f => [f.name]
+            ));
+
+        const db_name = fields[0].schema;
+        const table_name = search_filters.get("table_name");
+
+        // get possible datatype data from metadata
+        let [col_results, col_fields] = await db.query({
+            sql: "SELECT COLUMN_NAME, COLUMN_TYPE" +
+                " FROM INFORMATION_SCHEMA.COLUMNS" +
+                " WHERE TABLE_SCHEMA = ? " +
+                " AND TABLE_NAME = ?",
+            values: [db_name, table_name]
+        });
+
+        let col_reduced = Object.fromEntries(
+            col_results.map(({ COLUMN_NAME, COLUMN_TYPE }) => [
+                COLUMN_NAME,
+                COLUMN_TYPE
+            ])
+        );
+        for (const x of Object.keys(colmap)) {
+            colmap[x] = col_reduced[x];
+        }
+
+        console.log(colmap)
 
         return {
             data: results,

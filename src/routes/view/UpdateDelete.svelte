@@ -1,6 +1,7 @@
 <script>
     import { page } from '$app/state';
     import ValueClean from '../components/ValueClean.svelte';
+    import InputSelector from './InputSelector.svelte';
 
     // a list of all allowed columns that is changeable by the user
     // yes, it's sloppy. no, i'm not gonna be smart about this.
@@ -40,7 +41,12 @@
         ]
     };
 
-    let { current_table = $bindable(), field_keys = $bindable() } = $props();
+    let { current_table = $bindable(), fields } = $props();
+
+    let field_keys = $derived(
+        Object.keys(fields).filter((col) => col !== 'is_deleted')
+    );
+    let selected_col = $state('');
 
     // i should really use regex for this
     function getPreviousQueries() {
@@ -51,8 +57,8 @@
             .replaceAll('&%2F', '');
     }
 
-    function isEditableColumn(table_name, column_name) {
-        if (ALLOWED_COLS[table_name]?.includes(column_name) ?? false)
+    function isEditableColumn(column_name) {
+        if (ALLOWED_COLS[current_table]?.includes(column_name) ?? false)
             return true;
 
         return false;
@@ -64,16 +70,16 @@
     <!-- assume first field key is the primary key -->
     <input type="hidden" name="id_col_name" value={field_keys[0]} />
 
-    <select id="field-select" name="field">
+    <select id="field-select" name="field" bind:value={selected_col}>
         <option value="">--Column to update--</option>
         {#each field_keys as col}
-            {#if isEditableColumn(current_table, col)}
+            {#if isEditableColumn(col)}
                 <option value={col}><ValueClean cell={col} /></option>
             {/if}
         {/each}
     </select>
 
-    <input name="value" placeholder="new value" />
+    <InputSelector bind:field_name={selected_col} {fields} />
 
     <button formaction="?{getPreviousQueries()}&/updateRows"
         >Update selected</button

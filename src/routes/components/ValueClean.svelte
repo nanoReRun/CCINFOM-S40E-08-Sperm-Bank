@@ -8,6 +8,8 @@
                 str.charAt(0).toUpperCase() + str.replaceAll('_', ' ').slice(1);
             // if has ID, then make ID capital
             str = str.replace(' id', ' ID');
+            str = str.replace(' cm', ' (CM)');
+            str = str.replace(' kg', ' (KG)');
 
             return str;
         }

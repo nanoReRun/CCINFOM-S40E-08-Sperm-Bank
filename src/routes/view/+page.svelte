@@ -20,16 +20,14 @@
 
     let props = $props();
     let record_data = $derived(props);
-    let field_keys = $derived(
-        Object.keys(
-            record_data?.data?.fields ?? record_data?.fields ?? {}
-        ).filter((col) => col !== 'is_deleted')
+    let fields = $derived(
+        record_data?.data?.fields ?? record_data?.fields ?? {}
     );
 
     let current_input_type = $state(
         page.url.searchParams.get('table_name') ?? 'pending'
     );
-    let current_table = $state('');
+    let current_table = $derived(current_input_type);
 
     async function loadTable(table_name: string) {
         current_table = table_name;
@@ -98,7 +96,7 @@
 
 <!-- allow modification of medical history ONLY on individual donor profiles -->
 {#if current_input_type !== INPUT_T.PENDING && current_input_type !== INPUT_T.MEDICAL}
-    <UpdateDelete {current_table} {field_keys} />
+    <UpdateDelete {current_table} {fields} />
 
     {#if props.form?.error}<p>{props.form.error}</p>{/if}
 {/if}
