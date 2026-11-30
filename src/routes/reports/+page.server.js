@@ -1,9 +1,7 @@
 import { db } from '#lib/server/db.ts';
 
-export async function load() {
+async function getReports(date1, date2) {
     try {
-        const date1 = 'start_date';
-        const date2 = 'end_date';
         const [donations, requests] = await Promise.all([
             db.query(
                 `SELECT D.donor_id, D.first_name, D.middle_name, D.last_name, D.gender, 
@@ -40,5 +38,32 @@ export async function load() {
         console.error('OHHH NNNNOOOOOO WE HAD AN ERROR LOADIIIINNNGGG');
         console.error(error);
         return error;
+    }
+}
+
+export async function load() {
+    return {
+        donations: [],
+        reuqests: []
+    }
+}
+
+/** @type {import('./$types').Actions} */
+export const actions = {
+    reports: async ({ request }) => {
+        const data = await request.formData();
+        const date1 = data.get('start_date');
+        const date2 = data.get('end_date');
+        try {
+            const {donations, requests} = await getReports(date1, date2);
+            return {
+                donations, requests
+            };
+        }
+        catch (error) {
+            console.error('OHHH NNNNOOOOOO WE HAD AN ERROR LOADIIIINNNGGG');
+            console.error(error);
+            return error;
+        }
     }
 }
