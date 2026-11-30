@@ -22,34 +22,24 @@
 <div class="container">
     {#each donations as row}
         <div>{row.donor_id}</div>
-        <div>
-            {row.first_name}
-            {row.middle_name == null
-                ? ''
-                : row.middle_name + ' '}{row.last_name}
-        </div>
+        <div>{row.name}</div>
         <div>{row.gender}</div>
-        <div>{COUNT(row.donation_id)}</div>
-        <div>{SUM(row.volume)}</div>
-        <div>{AVG(row.volume)}</div>
-        <div>{AVG(row.sperm_motility)}</div>
-        <div>{AVG(row.sperm_concentration)}</div>
+        <div>{row.total_donation_id}</div>
+        <div>{row.total_volume}</div>
+        <div>{row.average_volume}</div>
+        <div>{row.average_sperm_motility}</div>
+        <div>{row.average_sperm_concentration}</div>
     {/each}
 </div>
 
 <div class="container">
     {#each requests as row}
         <div>{row.donor_id}</div>
-        <div>
-            {row.first_name}
-            {row.middle_name == null
-                ? ''
-                : row.middle_name + ' '}{row.last_name}
-        </div>
-        <div>{COUNT(row.request_id)}</div>
-        <div>{COUNT(row.insemination_type = ICI)}</div>
-        <div>{COUNT(row.insemination_type = IUI)}</div>
-        <div>{COUNT(row.insemination_type = IVF)}</div>
+        <div>{row.name}</div>
+        <div>{row.total_requests}</div>
+        <div>{row.total_ici}</div>
+        <div>{row.total_iui}</div>
+        <div>{row.total_ivf}</div>
     {/each}
 </div>
 
