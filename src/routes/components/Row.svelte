@@ -1,9 +1,8 @@
 <script lang="ts">
-    import Cell from './Cell.svelte';
+    import ValueClean from './ValueClean.svelte';
 
     let { row, fields = [{}] } = $props();
     let row_data = $derived(Object.values(row));
-    let col_types = $derived(Object.values(fields));
     let col_names = $derived(Object.keys(fields));
 
     function getHyperlink() {
@@ -18,7 +17,7 @@
     {#each row_data as col, idx}
         {#if col_names[idx] !== 'is_deleted'}
             <div class="cell">
-                <Cell cell={col} type={col_types[idx]} />
+                <ValueClean cell={col} />
             </div>
         {/if}
     {/each}

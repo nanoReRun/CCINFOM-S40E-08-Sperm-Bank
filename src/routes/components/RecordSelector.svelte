@@ -9,8 +9,6 @@
 
     let cols = $derived(Object.keys(fields ?? []).length + 1);
 
-    $inspect(records);
-
     function intoHeader(names: string[]) {
         names.pop();
         return [''].concat(names);
