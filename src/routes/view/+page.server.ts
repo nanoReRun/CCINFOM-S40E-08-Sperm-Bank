@@ -1,5 +1,7 @@
 import { db } from '#lib/server/db.ts';
 import pkg from 'mysql2'; // to resolve typenames
+// import { fail } from '@sveltejs/kit'
+import type { PageServerLoad, Actions } from './$types';
 
 const { Types } = pkg;
 // use enum values from fields to look up into Types
@@ -421,3 +423,86 @@ function buildMedicalClauses(search_filters: URLSearchParams): { clauses: string
         values: search_vals
     };
 }
+
+function getIds(formData: FormData) {
+    const ids = formData.getAll('ids').map(Number);
+    return ids.every(Number.isInteger) ? ids : [];
+}
+
+export const actions = {
+    /* TODO: Yoooo pls refactor u */
+    updateDonor: async ({ request }) => {
+        const data = await request.formData();
+
+        const table = String(data.get('table_name') ?? '');
+        const field = String(data.get('field') ?? '');
+        const value = String(data.get('value') ?? '');
+        const ids = data.getAll('ids').map(String).filter(Boolean);
+
+        await db.query("UPDATE donor_profiles "+
+            "SET ?? = " + "? WHERE " +
+            "donor_id IN (?)",
+            [
+            field,
+            value,
+            ids
+            ])
+
+
+    },    //await request.formData();
+
+    updateVial: async ({ request }) => {
+        const data = await request.formData();
+
+        const field = String(data.get('field') ?? '');
+        const value = String(data.get('value') ?? '');
+        const ids = data.getAll('ids').map(String).filter(Boolean);
+
+        await db.query("UPDATE sperm_vials "+
+                        "SET ?? = " + "? WHERE " +
+                        "donor_id IN (?)",
+                        [
+                        field,
+                        value,
+                        ids
+                        ])
+
+    },
+
+    updateRecipient: async ({ request }) => {
+        const data = await request.formData();
+
+        const field = String(data.get('field') ?? '');
+        const value = String(data.get('value') ?? '');
+        const ids = data.getAll('ids').map(String).filter(Boolean);
+
+        await db.query("UPDATE recipients "+
+                        "SET ?? = " + "? WHERE " +
+                        "recipient_id IN (?)",
+                        [
+                        field,
+                        value,
+                        ids
+                        ])
+
+    },
+
+    updateRequest: async ({ request }) => {
+        const data = await request.formData();
+
+        const field = String(data.get('field') ?? '');
+        const value = String(data.get('value') ?? '');
+        const ids = data.getAll('ids').map(String).filter(Boolean);
+
+        await db.query("UPDATE sperm_requests "+
+                        "SET ?? = " + "? WHERE " +
+                        "request_id IN (?)",
+                        [
+                        field,
+                        value,
+                        ids
+                        ])
+
+    },
+} satisfies Actions;
+
