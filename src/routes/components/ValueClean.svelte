@@ -10,6 +10,7 @@
             str = str.replace(' id', ' ID');
             str = str.replace(' cm', ' (CM)');
             str = str.replace(' kg', ' (KG)');
+            str = acronymize(str);
 
             return str;
         }
@@ -19,7 +20,8 @@
     function acronymize(str: string) {
         const acronyms = ['cmv', 'iui', 'ivf', 'ici'];
 
-        if (acronyms.find(str) ?? false) return str.toUpperCase();
+        if (acronyms.includes(str.toLowerCase()) ?? false)
+            return str.toUpperCase();
 
         return str;
     }
