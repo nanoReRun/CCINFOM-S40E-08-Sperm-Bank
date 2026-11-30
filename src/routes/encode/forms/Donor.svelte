@@ -14,7 +14,7 @@
     <!-- learnign attributes for the first time lol dumping my notes here -->
     <!--
         label
-            for: matches the id of an input
+            for: matches the id of an input 
         input
             required type: self explanatory
             id: uniquely identifies the input (duh)

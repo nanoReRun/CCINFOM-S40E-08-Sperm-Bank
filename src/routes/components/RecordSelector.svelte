@@ -7,7 +7,7 @@
     let records = $derived(resultset.data);
     let fields = $derived(resultset.fields);
 
-    let cols = $derived(Object.keys(fields).length + 1);
+    let cols = $derived(Object.keys(fields ?? []).length + 1);
 
     $inspect(records);
 
@@ -18,29 +18,29 @@
 </script>
 
 <!-- TODO make this more beautiful -->
-<div class="container header" style:--col_count={cols}>
-    <Row row={intoHeader(Object.keys(fields))} />
-</div>
-<div class="scrollable container" style:--col_count={cols}>
-    {#each records as row}
-        {#if row.is_deleted === 0}
-            <div class="cell">
-                <input
-                    type="checkbox"
-                    id="data_{row[id_name]}"
-                    name="ids"
-                    value={row[id_name]}
-                    class="nondata"
-                    form="bulk-form"
-                />
-            </div>
+<div class="record-display">
+    <div class="container header" style:--col_count={cols}>
+        <Row row={intoHeader(Object.keys(fields ?? []))} />
+    </div>
+    <div class="scrollable container" style:--col_count={cols}>
+        {#each records as row}
+            {#if row.is_deleted === 0}
+                <div class="cell">
+                    <input
+                        type="checkbox"
+                        id="data_{row[id_name]}"
+                        name="ids"
+                        value={row[id_name]}
+                        class="nondata"
+                        form="bulk-form"
+                    />
+                </div>
 
-            <!-- make link clickable if it is for donor_profiles -->
-            <Row {row} {fields} />
-        {:else}
-            wtf
-        {/if}
-    {/each}
+                <!-- make link clickable if it is for donor_profiles -->
+                <Row {row} {fields} />
+            {/if}
+        {/each}
+    </div>
 </div>
 
 <style>
@@ -58,10 +58,14 @@
 
     .nondata {
         width: 1.5vw;
-        height: 1.5vh;
+        height: 1.2vh;
     }
 
     .header {
         padding-right: 20px;
+    }
+
+    .record-display {
+        margin: 10px;
     }
 </style>

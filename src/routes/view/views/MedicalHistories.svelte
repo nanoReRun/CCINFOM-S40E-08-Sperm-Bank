@@ -13,4 +13,3 @@
     table_name="medical_histories"
     id_name="donor_id"
 />
-<br />

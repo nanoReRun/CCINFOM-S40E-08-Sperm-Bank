@@ -1,5 +1,6 @@
 <script lang="ts">
     import { goto } from '$app/navigation';
+    import { page } from '$app/state';
 
     import Donor from './views/Donor.svelte';
     import Vial from './views/Vial.svelte';
@@ -9,11 +10,11 @@
 
     const INPUT_T = {
         PENDING: 'pending',
-        DONOR: 'donor',
-        VIAL: 'vial',
-        REQUEST: 'request',
-        RECIPIENT: 'recipient',
-        MEDICAL: 'medical'
+        DONOR: 'donor_profiles',
+        VIAL: 'sperm_vials',
+        REQUEST: 'sperm_requests',
+        RECIPIENT: 'recipients',
+        MEDICAL: 'medical_histories'
     };
 
     let props = $props();
@@ -24,8 +25,19 @@
         ).filter((col) => col !== 'is_deleted')
     );
 
-    let current_input_type = $state(INPUT_T.PENDING);
+    let current_input_type = $state(
+        page.url.searchParams.get('table_name') ?? 'pending'
+    );
     let current_table = $state('');
+
+    // i should really use regex for this
+    function getPreviousQueries() {
+        return page.url.searchParams
+            .toString()
+            .replaceAll('updateRows=', '')
+            .replaceAll('deleteRows=', '')
+            .replaceAll('&%2F', '');
+    }
 
     async function loadTable(table_name: string) {
         current_table = table_name;
@@ -92,15 +104,13 @@
     <MedicalHistories mh_data={record_data} />
 {/if}
 
-<!-- Need help refactoring this -->
 {#if current_input_type !== INPUT_T.PENDING}
     <form id="bulk-form" method="POST">
         <input type="hidden" name="table_name" value={current_table} />
         <!-- assume first field key is the primary key -->
         <input type="hidden" name="id_col_name" value={field_keys[0]} />
 
-        <br />
-        <select id="field-select" name="field" required>
+        <select id="field-select" name="field">
             <option value="">--Column to update--</option>
             {#each field_keys as col}
                 <option value={col}>{col}</option>
@@ -109,11 +119,11 @@
 
         <input name="value" placeholder="new value" />
 
-        <button formaction="?/updateRows"
+        <button formaction="?{getPreviousQueries()}&/updateRows"
             >Update selected</button
         >
         <button
-            formaction="?/deleteRows"
+            formaction="?{getPreviousQueries()}&/deleteRows"
             onclick={(e) => {
                 if (!confirm('Delete the selected records?'))
                     e.preventDefault();

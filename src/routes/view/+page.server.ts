@@ -429,7 +429,6 @@ function getIds(formData: FormData) {
     return ids.every(Number.isInteger) ? ids : [];
 }
 
-/* TODO: Yoooo pls refactor u */
 export const actions = {
     updateRows: async ({ request }) => {
         const data = await request.formData();
@@ -439,6 +438,9 @@ export const actions = {
         const table_name = String(data.get('table_name') ?? '');
         const id_col_name = String(data.get('id_col_name') ?? '');
         const ids = data.getAll('ids').map(String).filter(Boolean);
+
+        if (ids.length <= 0)
+            return;
 
         await db.query("UPDATE ?? " +
                         "SET ?? = " + "? WHERE " +
@@ -459,6 +461,9 @@ export const actions = {
         const table_name = String(data.get('table_name') ?? '');
         const id_col_name = String(data.get('id_col_name') ?? '');
         const ids = data.getAll('ids').map(String).filter(Boolean);
+
+        if (ids.length <= 0)
+            return;
 
         await db.query("UPDATE ?? "+
             "SET is_deleted = " + "1 WHERE " +

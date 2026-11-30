@@ -1,5 +1,5 @@
 .scrollable {
-    max-height: 65vh;
+    height: 50vh;
     overflow-y: auto;
 }
 
