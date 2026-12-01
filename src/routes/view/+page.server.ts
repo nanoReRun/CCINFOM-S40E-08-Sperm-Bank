@@ -428,12 +428,12 @@ function buildMedicalClauses(search_filters: URLSearchParams): { clauses: string
         search_vals.push(cmv_status);
     }
     if (allergy) {
-        search_conds.push('a.allergy = ?');
-        search_vals.push(allergy);
+        search_conds.push('a.allergy LIKE ?');
+        search_vals.push("%" + allergy + "%");
     }
     if (surgery) {
-        search_conds.push('s.surgery = ?');
-        search_vals.push(surgery);
+        search_conds.push('s.surgery LIKE ?');
+        search_vals.push("%" + surgery + "%");
     }
 
     const where_clause = search_conds.join(" AND ");
