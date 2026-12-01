@@ -6,9 +6,12 @@
     };
     let input_type = $state(INPUT.PENDING);
 
-    let { data } = $props(); // sql results from server
+    let { data, form } = $props(); // sql results from server
 
-    const END_DATE_LIMIT = new Date(Date.now);
+    const donations = $derived(form?.donations ?? data.donations);
+    const requests = $derived(form?.requests ?? data.requests);
+
+    const DATE_LIMIT = new Date(Date.now);
     let start_date = $state(data.date1);
     let end_date = $state(data.date2);
 </script>
@@ -23,7 +26,7 @@
             type="date"
             id="start_date"
             name="start_date"
-            max={END_DATE_LIMIT}
+            max={DATE_LIMIT}
         />
     </div>
     <div>
@@ -34,11 +37,12 @@
             id="end_date"
             name="end_date"
             min={start_date}
-            max={END_DATE_LIMIT}
         />
     </div>
-    <input type="submit"/>
+    <br /><input type="submit"/>
 </form>
+
+<br />
 
 <button onclick={() => (input_type = INPUT.DONATIONS)}>
     Donations
@@ -49,7 +53,7 @@
 
 {#if input_type === INPUT.DONATIONS}
     <div class="container">
-        {#each data.donations as row}
+        {#each donations as row}
             <div>{row.donor_id}</div>
             <div>
                 {row.first_name}
@@ -65,9 +69,17 @@
             <div>{row.average_sperm_concentration}</div>
         {/each}
     </div>
+    <style>
+        .container {
+            display: grid;
+            grid-template-columns: repeat(8, auto);
+            padding: 3px;
+            outline: 1px solid #000000;
+        }
+    </style>
 {:else if input_type === INPUT.REQUESTS}
     <div class="container">
-        {#each data.requests as row}
+        {#each requests as row}
             <div>{row.donor_id}</div>
             <div>
                 {row.first_name}
@@ -81,13 +93,12 @@
             <div>{row.total_ivf}</div>
         {/each}
     </div>
+    <style>
+        .container {
+            display: grid;
+            grid-template-columns: repeat(6, auto);
+            padding: 3px;
+            outline: 1px solid #000000;
+        }
+    </style>
 {/if}
-
-<style>
-    .container {
-        display: grid;
-        grid-template-columns: repeat(10, auto);
-        padding: 5px;
-        outline: 1px solid #000000;
-    }
-</style>

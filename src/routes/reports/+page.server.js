@@ -26,7 +26,7 @@ async function getReports(date1, date2) {
                 COUNT(CASE WHEN R.insemination_type = 'ivf' THEN R.request_id END) AS total_ivf 
                 FROM donor_profiles D 
                 JOIN sperm_requests R ON D.donor_id = R.donor_id 
-                WHERE R.fulfillment_date IS NOT NULL AND R.fulfillment_date BETWEEN ? AND ? 
+                WHERE R.fulfillment_date IS NOT NULL AND R.request_date > ? AND R.fulfillment_date < ? 
                 GROUP BY D.donor_id, D.first_name, D.middle_name, D.last_name;`,
                 [date1, date2])
         );
