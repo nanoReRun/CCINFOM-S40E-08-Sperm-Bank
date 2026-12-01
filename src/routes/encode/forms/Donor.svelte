@@ -31,12 +31,7 @@
 
             <div>
                 <label for="middle-name">Middle name</label><br />
-                <input
-                    required
-                    type="text"
-                    id="middle-name"
-                    name="middle_name"
-                />
+                <input type="text" id="middle-name" name="middle_name" />
             </div>
 
             <div>
