@@ -47,7 +47,9 @@
 
 <style>
     .record-display {
-        width: 70vw;
+        width: 65vw;
+        display: block;
+        box-sizing: border-box;
     }
 
     .container {
