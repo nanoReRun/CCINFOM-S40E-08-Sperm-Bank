@@ -5,6 +5,8 @@
     let donor = $derived(data.data[0]);
     let allergies = $derived(data.allergies);
     let surgeries = $derived(data.surgeries);
+    let auth_level = $derived(data.data.authlevel);
+    $inspect(auth_level);
 
     function getDonorID() {}
 </script>
@@ -48,6 +50,7 @@
     col_name="allergy"
     table_name="allergies"
     donor_id={donor.donor_id}
+    {auth_level}
 />
 <hr />
 
@@ -57,5 +60,6 @@
     col_name="surgery"
     table_name="surgeries"
     donor_id={donor.donor_id}
+    {auth_level}
 />
 <hr />

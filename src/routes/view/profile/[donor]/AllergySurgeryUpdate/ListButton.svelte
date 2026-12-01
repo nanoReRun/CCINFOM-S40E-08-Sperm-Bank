@@ -1,6 +1,6 @@
 <script>
     import ValueClean from '../../../../components/ValueClean.svelte';
-    let { value, col_name, table_name, donor_id } = $props();
+    let { value, col_name, table_name, donor_id, auth_level } = $props();
 </script>
 
 <div class="row">
@@ -10,6 +10,8 @@
         <input type="hidden" name="col_name" value={col_name} />
         <input type="hidden" name="field" {value} />
         <text><ValueClean cell={value} /></text>
-        <button>Delete</button>
+        {#if auth_level >= 2}
+            <button>Delete</button>
+        {/if    }
     </form>
 </div>
