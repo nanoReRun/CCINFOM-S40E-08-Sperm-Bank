@@ -38,6 +38,12 @@
             'last_name',
             'gender',
             'relationship_status'
+        ],
+        medical_histories: [
+            'sex',
+            'maternal_ancestry',
+            'paternal_ancestry',
+            'cmv_status'
         ]
     };
 
@@ -84,12 +90,14 @@
     <button formaction="?{getPreviousQueries()}&/updateRows"
         >Update selected</button
     >
-    <button
-        formaction="?{getPreviousQueries()}&/deleteRows"
-        onclick={(e) => {
-            if (!confirm('Delete the selected records?')) e.preventDefault();
-        }}
-    >
-        Delete selected
-    </button>
+    {#if current_table !== 'medical_histories'}
+        <button
+            formaction="?{getPreviousQueries()}&/deleteRows"
+            onclick={(e) => {
+                if (!confirm('Delete the selected records?')) e.preventDefault();
+            }}
+        >
+            Delete selected
+        </button>
+    {/if}
 </form>

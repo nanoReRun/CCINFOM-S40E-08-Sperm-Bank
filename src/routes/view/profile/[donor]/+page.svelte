@@ -51,3 +51,31 @@
     <div>{surgery.surgery}</div>
 {/each}
 <hr />
+
+<!-- Edit Donor's Surgeries and Allergies -->
+
+<form method="POST" action="?/submitDonor">
+    <!-- learnign attributes for the first time lol dumping my notes here -->
+    <!--
+        label
+            for: matches the id of an input 
+        input
+            required type: self explanatory
+            id: uniquely identifies the input (duh)
+            name: the variable the input will be saved into
+                not unqiue, can assign multiple inputs to one variable
+                e.g. every input of a checklist can have different ids, but gets
+                    settled to 1 variable in the script itself -->
+
+        <div>
+            <label for="allergies">Allergies (separate by line)</label><br />
+            <textarea id="allergies" name="allergies"></textarea>
+        </div>
+
+        <div>
+            <label for="surgeries">Surgeries (separate by line)</label><br />
+            <textarea id="surgeries" name="surgeries"></textarea>
+        </div>
+
+        <input required type="submit" id="submit_donor" value="Submit" />
+</form>

@@ -27,3 +27,9 @@ export const load: PageServerLoad = async ({ params }) => {
         return error;
     }
 }
+
+// async functionloadText() {
+//     try {
+//         const response = await fetch('');
+//     }
+// }

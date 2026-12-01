@@ -95,7 +95,7 @@
 {/if}
 
 <!-- allow modification of medical history ONLY on individual donor profiles -->
-{#if current_input_type !== INPUT_T.PENDING && current_input_type !== INPUT_T.MEDICAL}
+{#if current_input_type !== INPUT_T.PENDING && current_input_type}
     <UpdateDelete {current_table} {fields} />
 
     {#if props.form?.error}<p>{props.form.error}</p>{/if}
