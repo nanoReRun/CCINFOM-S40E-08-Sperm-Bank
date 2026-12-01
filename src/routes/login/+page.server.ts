@@ -25,6 +25,7 @@ export const actions = {
                   secure: process.env.NODE_ENV === 'production',
                   maxAge: 60 * 60 * 2 // 2 hours
                 });
+            await redirect(303, '/');
         }
     },
     logout: async ({ cookies }) => {

@@ -1,7 +1,12 @@
 <script lang="ts">
     import Logout from './login/Logout.svelte';
 
-    async function loggedIn() {}
+    let { data } = $props();
+    $inspect(data);
+
+    function loggedIn() {
+        return data.authlevel > 0;
+    }
 </script>
 
 <span class="header_text">

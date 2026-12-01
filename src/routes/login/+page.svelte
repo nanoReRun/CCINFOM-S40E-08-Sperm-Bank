@@ -1,9 +1,10 @@
 <script>
+    import { enhance } from '$app/forms';
 </script>
 
 <h1>Login:</h1>
 
-<form method="POST" action="?/login">
+<form method="POST" action="?/login" use:enhance>
     <label>Username:</label>
     <input name="username" />
     <br />
