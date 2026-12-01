@@ -6,10 +6,19 @@
     let { recipient_data } = $props();
 </script>
 
-<SearchContainer SearchComponent={RecipientSearch} />
+<div class="row-container">
+    <RecordSelector
+        resultset={recipient_data.data}
+        table_name="recipients"
+        id_name="recipient_id"
+    />
+    <SearchContainer SearchComponent={RecipientSearch} />
+</div>
 
-<RecordSelector
-    resultset={recipient_data.data}
-    table_name="recipients"
-    id_name="recipient_id"
-/>
+<style>
+    .row-container {
+        display: flex;
+        justify-content: space-between;
+        flex-direction: rows;
+    }
+</style>

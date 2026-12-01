@@ -10,17 +10,19 @@
 
     const donations = $derived(form?.donations ?? data.donations);
     const requests = $derived(form?.requests ?? data.requests);
-    const donations_fields = $derived(form?.donations_fields ?? data.donations_fields);
-    const requests_fields = $derived(form?.requests_fields ?? data.requests_fields);
+    const donations_fields = $derived(
+        form?.donations_fields ?? data.donations_fields
+    );
+    const requests_fields = $derived(
+        form?.requests_fields ?? data.requests_fields
+    );
 
     const DATE_LIMIT = new Date(Date.now);
-    let start_date = $state(data.date1);
-    let end_date = $state(data.date2);
 </script>
 
 <a href="../">Back</a><br />
 
-<form method = "POST">
+<form method="POST">
     <div>
         <label for="start_date">Start Date</label><br />
         <input
@@ -33,25 +35,15 @@
     </div>
     <div>
         <label for="end_date">End Date</label><br />
-        <input
-            required
-            type="date"
-            id="end_date"
-            name="end_date"
-            min={start_date}
-        />
+        <input required type="date" id="end_date" name="end_date" />
     </div>
-    <br /><input type="submit"/>
+    <br /><input type="submit" />
 </form>
 
 <br />
 
-<button onclick={() => (input_type = INPUT.DONATIONS)}>
-    Donations
-</button>
-<button onclick={() => (input_type = INPUT.REQUESTS)}>
-    Requests
-</button>
+<button onclick={() => (input_type = INPUT.DONATIONS)}> Donations </button>
+<button onclick={() => (input_type = INPUT.REQUESTS)}> Requests </button>
 
 {#if input_type === INPUT.DONATIONS}
     <style>

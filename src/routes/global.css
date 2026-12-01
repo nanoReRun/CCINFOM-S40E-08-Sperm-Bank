@@ -3,6 +3,7 @@
     --clr-cyan: #75afb3;
 
     --clr-beige: #ffeedd;
+
     --clr-black: #2d2d2a;
     --clr-gray: #4c4c47;
     --clr-red: #c14953;
@@ -18,7 +19,7 @@ body {
 text,
 a {
     text-decoration: none; /* no underline */
-    color: var(--clr-black); #2d2d2a;
+    color: var(--clr-black);
 }
 
 .scrollable {
@@ -32,5 +33,6 @@ a {
     align-items: center;
     font-size: 15px;
     padding: 0.5rem;
-    outline: 1px solid black;
+    max-height: 20px;
+    text-align: center;
 }

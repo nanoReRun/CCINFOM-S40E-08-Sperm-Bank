@@ -6,10 +6,20 @@
     let { vial_data } = $props();
 </script>
 
-<SearchContainer SearchComponent={VialSearch} />
+<div class="row-container">
+    <RecordSelector
+        resultset={vial_data.data}
+        table_name="sperm_vials"
+        id_name="donation_id"
+    />
 
-<RecordSelector
-    resultset={vial_data.data}
-    table_name="sperm_vials"
-    id_name="donation_id"
-/>
+    <SearchContainer SearchComponent={VialSearch} />
+</div>
+
+<style>
+    .row-container {
+        display: flex;
+        justify-content: space-between;
+        flex-direction: rows;
+    }
+</style>

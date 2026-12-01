@@ -42,6 +42,10 @@
 </div>
 
 <style>
+    .record-display {
+        width: 70vw;
+    }
+
     .container {
         --col_count: 4;
         display: grid;
@@ -50,7 +54,7 @@
                 minmax(0, 1fr)
             );
         padding: 5px;
-        outline: 1px solid #000000;
+        outline: 1px solid var(--clr-black);
         scrollbar-gutter: stable;
     }
 
@@ -65,5 +69,6 @@
 
     .record-display {
         margin: 10px;
+        background-color: floralwhite;
     }
 </style>

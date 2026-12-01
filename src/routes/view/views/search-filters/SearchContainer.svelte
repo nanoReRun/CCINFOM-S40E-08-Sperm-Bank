@@ -10,23 +10,37 @@
     }
 </script>
 
-<button onclick={handleFilters}>
+<div class="scrollable filter-container">
+    <button onclick={handleFilters}>
+        {#if filters_enabled}
+            Disable Filters
+        {:else}
+            Enable Filters
+        {/if}
+    </button>
+
     {#if filters_enabled}
-        Disable Filters
-    {:else}
-        Enable Filters
+        <form method="GET">
+            <!-- keep table_name in GET -->
+            {#each page.url.searchParams.entries() as [key, value]}
+                {#if key === 'table_name'}
+                    <input type="hidden" name={key} {value} />
+                {/if}
+            {/each}
+
+            <SearchComponent />
+        </form>
     {/if}
-</button>
+</div>
 
-{#if filters_enabled}
-    <form method="GET">
-        <!-- keep table_name in GET -->
-        {#each page.url.searchParams.entries() as [key, value]}
-            {#if key === 'table_name'}
-                <input type="hidden" name={key} {value} />
-            {/if}
-        {/each}
-
-        <SearchComponent />
-    </form>
-{/if}
+<style>
+    .filter-container {
+        width: 300px;
+        background-color: floralwhite;
+        max-height: 400px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        border: 1px solid var(--clr-black);
+        margin: 10px 10px 10px 0;
+    }
+</style>

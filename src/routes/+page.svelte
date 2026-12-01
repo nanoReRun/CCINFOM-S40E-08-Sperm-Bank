@@ -1,5 +1,7 @@
 <script>
     let { data } = $props();
+
+    let auth_level = $derived(data.authlevel);
 </script>
 
 <div class="container">
@@ -8,8 +10,11 @@
     </div>
     <div class="links">
         <a href="./encode/"><div class="button-style">Encode Records</div></a>
-        <a href="./reports/"><div class="button-style">View Reports</div></a>
-        <a href="./view/"><div class="button-style">Manage Records</div></a>
+        {#if auth_level > 0}
+            <a href="./reports/"><div class="button-style">View Reports</div></a
+            >
+            <a href="./view/"><div class="button-style">Manage Records</div></a>
+        {/if}
     </div>
 </div>
 

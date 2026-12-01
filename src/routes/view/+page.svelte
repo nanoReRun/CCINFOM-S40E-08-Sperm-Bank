@@ -41,68 +41,93 @@
     }
 </script>
 
-<a href="../">Back</a><br />
+<div class="main-container">
+    <div class="page-header">
+        <text>View | Manage</text>
+        <div class="button-row">
+            <button
+                onclick={() => {
+                    current_input_type = INPUT_T.DONOR;
+                    loadTable('donor_profiles');
+                }}
+            >
+                Sperm Donor
+            </button>
+            <button
+                onclick={() => {
+                    current_input_type = INPUT_T.VIAL;
+                    loadTable('sperm_vials');
+                }}
+            >
+                Sperm Vial
+            </button>
+            <button
+                onclick={() => {
+                    current_input_type = INPUT_T.REQUEST;
+                    loadTable('sperm_requests');
+                }}
+            >
+                Request
+            </button>
+            <button
+                onclick={() => {
+                    current_input_type = INPUT_T.RECIPIENT;
+                    loadTable('recipients');
+                }}
+            >
+                Recipient
+            </button>
+            <button
+                onclick={() => {
+                    current_input_type = INPUT_T.MEDICAL;
+                    loadTable('medical_histories');
+                }}
+            >
+                Medical Histories
+            </button>
+        </div>
+    </div>
 
-<button
-    onclick={() => {
-        current_input_type = INPUT_T.DONOR;
-        loadTable('donor_profiles');
-    }}
->
-    Sperm Donor
-</button>
-<button
-    onclick={() => {
-        current_input_type = INPUT_T.VIAL;
-        loadTable('sperm_vials');
-    }}
->
-    Sperm Vial
-</button>
-<button
-    onclick={() => {
-        current_input_type = INPUT_T.REQUEST;
-        loadTable('sperm_requests');
-    }}
->
-    Request
-</button>
-<button
-    onclick={() => {
-        current_input_type = INPUT_T.RECIPIENT;
-        loadTable('recipients');
-    }}
->
-    Recipient
-</button>
-<button
-    onclick={() => {
-        current_input_type = INPUT_T.MEDICAL;
-        loadTable('medical_histories');
-    }}
->
-    Medical Histories
-</button>
+    <div>
+        {#if current_input_type === INPUT_T.DONOR}
+            <Donor donor_data={record_data} />
+        {:else if current_input_type === INPUT_T.VIAL}
+            <Vial vial_data={record_data} />
+        {:else if current_input_type === INPUT_T.REQUEST}
+            <Request request_data={record_data} />
+        {:else if current_input_type === INPUT_T.RECIPIENT}
+            <Recipient recipient_data={record_data} />
+        {:else if current_input_type === INPUT_T.MEDICAL}
+            <MedicalHistories mh_data={record_data} />
+        {/if}
 
-<p>Type: {current_input_type}</p>
+        <!-- allow modification of medical history ONLY on individual donor profiles -->
+        {#if current_input_type !== INPUT_T.PENDING && current_input_type !== INPUT_T.MEDICAL}
+            {#if hasPermissions()}<UpdateDelete {current_table} {fields} />{/if}
 
-<br /><br />
+            {#if props.form?.error}<p>{props.form.error}</p>{/if}
+        {/if}
+    </div>
+</div>
 
-{#if current_input_type === INPUT_T.DONOR}
-    <Donor donor_data={record_data} />
-{:else if current_input_type === INPUT_T.VIAL}
-    <Vial vial_data={record_data} />
-{:else if current_input_type === INPUT_T.REQUEST}
-    <Request request_data={record_data} />
-{:else if current_input_type === INPUT_T.RECIPIENT}
-    <Recipient recipient_data={record_data} />
-{:else if current_input_type === INPUT_T.MEDICAL}
-    <MedicalHistories mh_data={record_data} />
-{/if}
+<style>
+    text {
+        font-size: 50px;
+    }
 
-<!-- allow modification of medical history ONLY on individual donor profiles -->
-{#if current_input_type !== INPUT_T.PENDING && current_input_type !== INPUT_T.MEDICAL}
-    {#if hasPermissions()}<UpdateDelete {current_table} {fields} />{/if}
+    .button-row button {
+        font-size: 30px;
+    }
 
-    {#if props.form?.error}<p>{props.form.error}</p>{/if}
-{/if}
+    .page-header {
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .main-container {
+        width: 90vw;
+        margin: 0px auto 100px auto;
+    }
+</style>

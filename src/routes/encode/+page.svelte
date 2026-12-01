@@ -18,34 +18,57 @@
     let { data } = $props(); // sql results from server
 </script>
 
-<a href="../">Back</a><br />
+<div class="main-container">
+    <div class="page-header">
+        <text>Encode</text>
+        <div class="button-row">
+            <button onclick={() => (current_input_type = INPUT_T.DONOR)}>
+                Sperm Donor and Medical History
+            </button>
+            <button onclick={() => (current_input_type = INPUT_T.VIAL)}>
+                Sperm Vial
+            </button>
+            <button onclick={() => (current_input_type = INPUT_T.REQUEST)}>
+                Request
+            </button>
+            <button onclick={() => (current_input_type = INPUT_T.RECIPIENT)}>
+                Recipient
+            </button>
+        </div>
+    </div>
 
-<button onclick={() => (current_input_type = INPUT_T.DONOR)}>
-    Sperm Donor and Medical History
-</button>
-<button onclick={() => (current_input_type = INPUT_T.VIAL)}>
-    Sperm Vial
-</button>
-<button onclick={() => (current_input_type = INPUT_T.REQUEST)}>
-    Request
-</button>
-<button onclick={() => (current_input_type = INPUT_T.RECIPIENT)}>
-    Recipient
-</button>
+    {#if current_input_type === INPUT_T.DONOR}
+        <Donor />
+    {:else if current_input_type === INPUT_T.VIAL}
+        <Vial donor_data={data.data.donors} />
+    {:else if current_input_type === INPUT_T.REQUEST}
+        <Request
+            donor_data={data.data.donors}
+            recipient_data={data.data.recipients}
+        />
+    {:else if current_input_type === INPUT_T.RECIPIENT}
+        <Recipient />
+    {/if}
+</div>
 
-<p>Type: {current_input_type}</p>
+<style>
+    text {
+        font-size: 50px;
+    }
 
-<br /><br />
+    .button-row button {
+        font-size: 30px;
+    }
 
-{#if current_input_type === INPUT_T.DONOR}
-    <Donor />
-{:else if current_input_type === INPUT_T.VIAL}
-    <Vial donor_data={data.data.donors} />
-{:else if current_input_type === INPUT_T.REQUEST}
-    <Request
-        donor_data={data.data.donors}
-        recipient_data={data.data.recipients}
-    />
-{:else if current_input_type === INPUT_T.RECIPIENT}
-    <Recipient />
-{/if}
+    .page-header {
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .main-container {
+        width: 90vw;
+        margin: 0px auto 100px auto;
+    }
+</style>
