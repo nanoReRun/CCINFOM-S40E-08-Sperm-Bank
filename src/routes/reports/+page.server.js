@@ -2,9 +2,9 @@ import { db } from '#lib/server/db.ts';
 
 async function getReports(date1, date2) {
     try {
-        const [donations, d_fields] = await(
-            db.query(`SELECT D.donor_id AS donor_id, D.first_name AS first_name, 
-                D.middle_name AS middle_name, D.last_name AS last_name, 
+        const [donations, donations_fields] = await(
+            db.query(`SELECT D.donor_id AS donor_id, 
+                CONCAT_WS(' ', D.first_name, NULLIF(D.middle_name, ''), D.last_name) AS donor_name, 
                 D.gender AS gender, 
                 COUNT(DISTINCT S.donation_id) AS total_donations, 
                 SUM(S.volume) AS total_volume, 
@@ -17,9 +17,9 @@ async function getReports(date1, date2) {
                 GROUP BY D.donor_id, D.first_name, D.middle_name, D.last_name;`,
                 [date1, date2])
         );
-        const [requests, r_fields] = await(
-            db.query(`SELECT D.donor_id AS donor_id, D.first_name AS first_name, 
-                D.middle_name AS middle_name, D.last_name AS last_name, 
+        const [requests, requests_fields] = await(
+            db.query(`SELECT D.donor_id AS donor_id, 
+                CONCAT_WS(' ', D.first_name, NULLIF(D.middle_name, ''), D.last_name) AS donor_name, 
                 COUNT(DISTINCT R.request_id) AS total_requests, 
                 COUNT(CASE WHEN R.insemination_type = 'ici' THEN R.request_id END) AS total_ici, 
                 COUNT(CASE WHEN R.insemination_type = 'iui' THEN R.request_id END) AS total_iui, 
@@ -33,7 +33,9 @@ async function getReports(date1, date2) {
         console.log(donations)
         console.log(requests)
         return {
-            donations, requests
+            donations, requests, 
+            donations_fields: (donations_fields ?? []).map((f) => f.name),
+            requests_fields: (requests_fields ?? []).map((f) => f.name)
         };
     } catch (error) {
         console.error('OHHH NNNNOOOOOO WE HAD AN ERROR LOADIIIINNNGGG');
@@ -45,7 +47,9 @@ async function getReports(date1, date2) {
 export async function load() {
     return {
         donations: [],
-        requests: []
+        requests: [],
+        donations_fields: [], 
+        requests_fields: []
     }
 }
 
@@ -56,9 +60,10 @@ export const actions = {
         const date1 = data.get('start_date');
         const date2 = data.get('end_date');
         try {
-            const {donations, requests} = await getReports(date1, date2);
+            const {donations, requests, donations_fields, requests_fields} = await getReports(date1, date2);
             return {
-                donations, requests,
+                donations, requests, 
+                donations_fields, requests_fields,
                 start_date: date1, end_date: date2
             };
         }
