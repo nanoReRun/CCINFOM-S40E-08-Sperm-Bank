@@ -37,6 +37,7 @@
             max={END_DATE_LIMIT}
         />
     </div>
+    <input type="submit"/>
 </form>
 
 <button onclick={() => (input_type = INPUT.DONATIONS)}>

@@ -2,9 +2,8 @@ import { db } from '#lib/server/db.ts';
 
 async function getReports(date1, date2) {
     try {
-        const [donations, requests] = await Promise.all([
-            db.query(
-                `SELECT D.donor_id AS donor_id, D.first_name AS first_name, 
+        const [donations, d_fields] = await(
+            db.query(`SELECT D.donor_id AS donor_id, D.first_name AS first_name, 
                 D.middle_name AS middle_name, D.last_name AS last_name, 
                 D.gender AS gender, 
                 COUNT(DISTINCT S.donation_id) AS total_donations, 
@@ -16,10 +15,10 @@ async function getReports(date1, date2) {
                 JOIN sperm_vials S ON D.donor_id = S.donor_id 
                 WHERE S.donation_date BETWEEN ? AND ?
                 GROUP BY D.donor_id, D.first_name, D.middle_name, D.last_name;`,
-                [date1, date2]
-            ),
-            db.query(
-                `SELECT D.donor_id AS donor_id, D.first_name AS first_name, 
+                [date1, date2])
+        );
+        const [requests, r_fields] = await(
+            db.query(`SELECT D.donor_id AS donor_id, D.first_name AS first_name, 
                 D.middle_name AS middle_name, D.last_name AS last_name, 
                 COUNT(DISTINCT R.request_id) AS total_requests, 
                 COUNT(CASE WHEN R.insemination_type = 'ici' THEN R.request_id END) AS total_ici, 
@@ -29,9 +28,10 @@ async function getReports(date1, date2) {
                 JOIN sperm_requests R ON D.donor_id = R.donor_id 
                 WHERE R.fulfillment_date IS NOT NULL AND R.fulfillment_date BETWEEN ? AND ? 
                 GROUP BY D.donor_id, D.first_name, D.middle_name, D.last_name;`,
-                [date1, date2]
-            )
-        ]);
+                [date1, date2])
+        );
+        console.log(donations)
+        console.log(requests)
         return {
             donations, requests
         };
@@ -58,7 +58,8 @@ export const actions = {
         try {
             const {donations, requests} = await getReports(date1, date2);
             return {
-                donations, requests
+                donations, requests,
+                start_date: date1, end_date: date2
             };
         }
         catch (error) {
