@@ -50,7 +50,8 @@
 
     .header_text {
         font-size: 50px;
-        font-weight: 800;
+        font-weight: 400;
+        font-family: 'Cocogoose';
     }
 
     img {
