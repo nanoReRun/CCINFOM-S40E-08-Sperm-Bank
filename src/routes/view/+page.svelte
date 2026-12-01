@@ -32,7 +32,7 @@
 
     async function loadTable(table_name: string) {
         current_table = table_name;
-        await goto('?table_name=' + table_name);
+        await goto('?table_name=' + table_name, { reset: false });
     }
 
     function hasPermissions() {

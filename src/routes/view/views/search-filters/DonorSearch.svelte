@@ -77,23 +77,47 @@
 </div>
 
 <div>
-    <p>Height</p>
+    <text>Height</text>
     <div>
         <label for="min-height">Min</label>
-        <input type="number" id="min-height" name="min_height" step="0.01" />
+        <input
+            class="input-size-limiter"
+            type="number"
+            id="min-height"
+            name="min_height"
+            step="0.01"
+        />
         <label for="max-height">Max</label>
-        <input type="number" id="max-height" name="max_height" step="0.01" />
+        <input
+            class="input-size-limiter"
+            type="number"
+            id="max-height"
+            name="max_height"
+            step="0.01"
+        />
     </div>
     <br />
 </div>
 
 <div>
-    <p>Weight</p>
+    <text>Weight</text>
     <div>
         <label for="min-weight">Min</label>
-        <input type="number" id="min-weight" name="min_weight" step="0.01" />
+        <input
+            class="input-size-limiter"
+            type="number"
+            id="min-weight"
+            name="min_weight"
+            step="0.01"
+        />
         <label for="max-weight">Max</label>
-        <input type="number" id="max-weight" name="max_weight" step="0.01" />
+        <input
+            class="input-size-limiter"
+            type="number"
+            id="max-weight"
+            name="max_weight"
+            step="0.01"
+        />
     </div>
     <br />
 </div>
