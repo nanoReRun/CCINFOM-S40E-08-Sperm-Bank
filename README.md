@@ -1,4 +1,4 @@
-# sv
+# CCINFOM S40E Group 8 | Sperm Bank
 
 Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
 
