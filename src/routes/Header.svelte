@@ -1,13 +1,21 @@
 <script lang="ts">
+    import Logout from './login/Logout.svelte';
+
+    async function loggedIn() {}
 </script>
 
 <span class="header_text">
-	<h1>Sperminal of Kelifornia</h1>
-	<hr />
+    <div>
+        <h1>Sperminal of Kelifornia</h1>
+        {#if loggedIn()}
+            <Logout />
+        {/if}
+    </div>
+    <hr />
 </span>
 
 <style>
-	.header_text {
-		text-align: center;
-	}
+    .header_text {
+        text-align: center;
+    }
 </style>

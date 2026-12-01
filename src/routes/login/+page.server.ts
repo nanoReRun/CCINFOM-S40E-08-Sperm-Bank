@@ -1,4 +1,5 @@
 import { db } from '#lib/server/db.ts';
+import { redirect } from '@sveltejs/kit';
 
 export const actions = {
     login: async ({ request, cookies }) => {
@@ -26,7 +27,9 @@ export const actions = {
                 });
         }
     },
-    logout: async ({ request, cookies }) => {
+    logout: async ({ cookies }) => {
+        await cookies.delete('auth_level');
 
+        await redirect(303, '/'); // go back to homepage
     }
 }
