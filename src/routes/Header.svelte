@@ -2,7 +2,6 @@
     import Logout from './login/Logout.svelte';
 
     let { data } = $props();
-    $inspect(data);
 
     function loggedIn() {
         return data.authlevel > 0;

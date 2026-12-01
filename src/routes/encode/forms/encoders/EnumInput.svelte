@@ -3,7 +3,6 @@
 
     let { id, name, required = false, values = [] } = $props();
 
-    $inspect(values);
 </script>
 
 <select {required} {id} {name}>

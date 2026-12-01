@@ -1,7 +1,6 @@
 <script>
     import ValueClean from '../../../../components/ValueClean.svelte';
     let { value, col_name, table_name, donor_id } = $props();
-    $inspect(value);
 </script>
 
 <div class="row">

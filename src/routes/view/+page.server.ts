@@ -15,8 +15,6 @@ export async function load({ url }) {
     const table_name = url_copy.searchParams.get("table_name");
     const search_filters = url_copy.searchParams;
 
-    console.log("loading new table")
-
     if (table_name !== null && table_name !== '')
     {
         return await loadTable(search_filters);
