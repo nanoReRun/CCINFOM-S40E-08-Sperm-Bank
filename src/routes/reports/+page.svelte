@@ -6,37 +6,37 @@
     };
     let input_type = $state(INPUT.PENDING);
 
-    const END_DATE_LIMIT = new Date(Date.now);
+    let { data } = $props(); // sql results from server
 
+    const END_DATE_LIMIT = new Date(Date.now);
     let start_date = $state(data.date1);
     let end_date = $state(data.date2);
-
-    let { data } = $props(); // sql results from server
 </script>
 
 <a href="../">Back</a><br />
 
 <form method = "POST">
-    <label for="start_date">Start Date</label><br />
-    <input
-        required
-        type="date"
-        id="start_date"
-        name="start_date"
-        max={END_DATE_LIMIT}
-    />
-</form>
-
-<form method = "POST">
-    <label for="end_date">End Date</label><br />
-    <input
-        required
-        type="date"
-        id="end_date"
-        name="end_date"
-        min={start_date}
-        max={END_DATE_LIMIT}
-    />
+    <div>
+        <label for="start_date">Start Date</label><br />
+        <input
+            required
+            type="date"
+            id="start_date"
+            name="start_date"
+            max={END_DATE_LIMIT}
+        />
+    </div>
+    <div>
+        <label for="end_date">End Date</label><br />
+        <input
+            required
+            type="date"
+            id="end_date"
+            name="end_date"
+            min={start_date}
+            max={END_DATE_LIMIT}
+        />
+    </div>
 </form>
 
 <button onclick={() => (input_type = INPUT.DONATIONS)}>
@@ -57,7 +57,7 @@
                     : row.middle_name + ' '}{row.last_name}
             </div>
             <div>{row.gender}</div>
-            <div>{row.total_donation_id}</div>
+            <div>{row.total_donations}</div>
             <div>{row.total_volume}</div>
             <div>{row.average_volume}</div>
             <div>{row.average_sperm_motility}</div>
