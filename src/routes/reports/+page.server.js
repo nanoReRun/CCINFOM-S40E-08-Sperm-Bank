@@ -1,5 +1,9 @@
 import { db } from '#lib/server/db.ts';
 
+export async function load() {
+    return {}; // needed so that server hook runs
+}
+
 async function getReports(date1, date2) {
     try {
         const [donations, donations_fields] = await(

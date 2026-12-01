@@ -78,7 +78,7 @@
     }
 
     .show {
-        visibility: hidden;
+        display: none;
     }
 
     .dropdown-content {
