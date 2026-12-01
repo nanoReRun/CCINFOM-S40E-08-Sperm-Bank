@@ -20,7 +20,7 @@
     const DATE_LIMIT = new Date(Date.now);
 </script>
 
-<form method="POST">
+<form method="POST" action="?/loadReport">
     <div>
         <label for="start_date">Start Date</label><br />
         <input

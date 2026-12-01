@@ -61,8 +61,8 @@ export const actions = {
 
         // insert into medical_history
         const medical_history_query: string = "INSERT INTO medical_histories " +
-            "(donor_id, sex, maternal_ancestry, paternal_ancestry, cmv_status, is_deleted) " +
-            "VALUES(?, ?, ?, ?, ?, ?);";
+            "(donor_id, sex, maternal_ancestry, paternal_ancestry, cmv_status) " +
+            "VALUES(?, ?, ?, ?, ?);";
 
         const [medical_history_result] = await db.query<ResultSetHeader>(medical_history_query, [
             inserted_donor_id,

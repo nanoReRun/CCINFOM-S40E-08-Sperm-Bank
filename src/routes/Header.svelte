@@ -16,10 +16,10 @@
     </div>
     <div class="navbar">
         <div class="links">
-            <a href="./">Home</a>
-            <a href="./reports/">Reports</a>
-            <a href="./encode/">Encode</a>
-            <a href="./view/">Manage</a>
+            <a href="/">Home</a>
+            <a href="/reports/">Reports</a>
+            <a href="/encode/">Encode</a>
+            <a href="/view/">Manage</a>
         </div>
         <!-- spacer: -->
         <div></div>

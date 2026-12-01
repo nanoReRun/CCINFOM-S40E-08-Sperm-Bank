@@ -53,7 +53,7 @@ async function getReports(date1, date2) {
 
 /** @type {import('./$types').Actions} */
 export const actions = {
-    default: async ({ request }) => {
+    loadReport: async ({ request }) => {
         const data = await request.formData();
         const date1 = data.get('start_date');
         const date2 = data.get('end_date');
