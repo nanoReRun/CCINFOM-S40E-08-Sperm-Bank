@@ -10,6 +10,10 @@
     <link rel="icon" href={favicon} />
 </svelte:head>
 
-<Header {data} ></Header>
+<Header {data}></Header>
 
 {@render children()}
+
+<style>
+    
+</style>

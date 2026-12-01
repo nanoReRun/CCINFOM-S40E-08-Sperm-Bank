@@ -1,9 +1,47 @@
 <script>
-    let { data } = $props()
+    let { data } = $props();
 </script>
 
-<a href="./encode/">Encode</a>
-<a href="./reports/">Reports</a>
-<a href="./view/">View and Manage</a>
+<div class="container">
+    <div class="welcome">
+        <text>Welcome!</text>
+    </div>
+    <div class="links">
+        <a href="./encode/"><div class="button-style">Encode Records</div></a>
+        <a href="./reports/"><div class="button-style">View Reports</div></a>
+        <a href="./view/"><div class="button-style">Manage Records</div></a>
+    </div>
+</div>
 
-<a href="./database-test/">Click this to see database test</a>
+<style>
+    .container {
+        width: 50vw;
+        margin: 5vh auto;
+    }
+
+    .welcome {
+        margin: 20px;
+    }
+
+    text {
+        font-size: 75px;
+    }
+
+    .button-style {
+        width: 600px;
+        display: flex;
+        justify-content: center;
+        text-align: center;
+        padding: 10px 10px 10px 10px;
+        outline: 5px solid black;
+        margin: 20px;
+        font-size: 50px;
+    }
+
+    .links {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+</style>

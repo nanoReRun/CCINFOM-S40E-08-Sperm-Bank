@@ -1,3 +1,26 @@
+:root {
+    --clr-lightcyan: #b4cacd;
+    --clr-cyan: #75afb3;
+
+    --clr-beige: #ffeedd;
+    --clr-black: #2d2d2a;
+    --clr-gray: #4c4c47;
+    --clr-red: #c14953;
+}
+
+html,
+body {
+    background-color: var(--clr-beige);
+    margin: 0;
+    padding: 0;
+}
+
+text,
+a {
+    text-decoration: none; /* no underline */
+    color: var(--clr-black); #2d2d2a;
+}
+
 .scrollable {
     height: 50vh;
     overflow-y: auto;
