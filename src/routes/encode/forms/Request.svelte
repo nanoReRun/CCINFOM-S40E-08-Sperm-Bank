@@ -1,6 +1,5 @@
 <script lang="ts">
     // importing styles
-    import '../../global.css';
     import DropdownSelect from '../../components/DropdownSelect.svelte';
 
     /*

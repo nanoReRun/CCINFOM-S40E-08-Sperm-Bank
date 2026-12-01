@@ -1,6 +1,5 @@
 <script lang="ts">
     import Row from './Row.svelte';
-    import '../global.css';
     let { resultset, id_name } = $props();
 
     // separating records and fields
