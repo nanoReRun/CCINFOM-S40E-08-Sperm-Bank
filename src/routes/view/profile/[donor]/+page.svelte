@@ -5,6 +5,9 @@
     let donor = $derived(data.data[0]);
     let allergies = $derived(data.allergies);
     let surgeries = $derived(data.surgeries);
+
+    let allergyText = $derived(allergies.map(item => item.allergy).join('\n'));
+    let surgeryText = $derived(surgeries.map(item => item.surgery).join('\n'));
 </script>
 
 <a href="../">Back</a><br />
@@ -69,12 +72,12 @@
 
         <div>
             <label for="allergies">Allergies (separate by line)</label><br />
-            <textarea id="allergies" name="allergies"></textarea>
+            <textarea id="allergies" name="allergies" bind:value={allergyText} rows="5", cols="40"></textarea>
         </div>
 
         <div>
             <label for="surgeries">Surgeries (separate by line)</label><br />
-            <textarea id="surgeries" name="surgeries"></textarea>
+            <textarea id="surgeries" name="surgeries" bind:value={surgeryText} rows="5", cols="40"></textarea>
         </div>
 
         <input required type="submit" id="submit_donor" value="Submit" />
