@@ -1,13 +1,12 @@
 <script lang="ts">
-    import type { PageProps } from './$types';
+    import ListUpdateDelete from './AllergySurgeryUpdate/ListUpdateDelete.svelte';
 
     let { data } = $props();
     let donor = $derived(data.data[0]);
     let allergies = $derived(data.allergies);
     let surgeries = $derived(data.surgeries);
 
-    let allergyText = $derived(allergies.map(item => item.allergy).join('\n'));
-    let surgeryText = $derived(surgeries.map(item => item.surgery).join('\n'));
+    function getDonorID() {}
 </script>
 
 <a href="../">Back</a><br />
@@ -44,42 +43,19 @@
 <hr />
 
 <h2>Allergies:</h2>
-{#each allergies as allergy}
-    <div>{allergy.allergy}</div>
-{/each}
+<ListUpdateDelete
+    data={allergies}
+    col_name="allergy"
+    table_name="allergies"
+    donor_id={donor.donor_id}
+/>
 <hr />
 
 <h2>Surgeries:</h2>
-{#each surgeries as surgery}
-    <div>{surgery.surgery}</div>
-{/each}
+<ListUpdateDelete
+    data={surgeries}
+    col_name="surgery"
+    table_name="surgeries"
+    donor_id={donor.donor_id}
+/>
 <hr />
-
-<!-- Edit Donor's Surgeries and Allergies -->
-
-<form method="POST" action="?/submitDonor">
-    <!-- learnign attributes for the first time lol dumping my notes here -->
-    <!--
-        label
-            for: matches the id of an input 
-        input
-            required type: self explanatory
-            id: uniquely identifies the input (duh)
-            name: the variable the input will be saved into
-                not unqiue, can assign multiple inputs to one variable
-                e.g. every input of a checklist can have different ids, but gets
-                    settled to 1 variable in the script itself -->
-		<input type="hidden" name="donor_id" value={donor.donor_id} />
-
-        <div>
-            <label for="allergies">Insert Allergies (separate by line)</label><br />
-            <textarea id="allergies" name="allergies" bind:value={allergyText} rows="5", cols="40"></textarea>
-        </div>
-
-        <div>
-            <label for="surgeries">Insert Surgeries (separate by line)</label><br />
-            <textarea id="surgeries" name="surgeries" bind:value={surgeryText} rows="5", cols="40"></textarea>
-        </div>
-
-        <input required type="submit" id="submit_donor" value="Submit" />
-</form>

@@ -31,45 +31,29 @@ export const load: PageServerLoad = async ({ params }) => {
 }
 
 export const actions = {
-    submitDonor: async ({ request, params }) => {
+    addMedical: async ({ request, params }) => {
 		const data = await request.formData();
 		const donor_id = String(data.get('donor_id') ?? params.donor ?? '').trim();
+        const table_name = String(data.get('table_name') ?? params.donor ?? '').trim();
+        const col_name = String(data.get('col_name') ?? params.donor ?? '').trim();
+        const field = String(data.get(col_name) ?? params.donor ?? '').trim();
 
-		const allergies_text = String(data.get('allergies') ?? '')
-			.split(/\r?\n/)
-			.map((line) => line.trim())
-			.filter(Boolean)
-			.join(', ');
-
-		const surgeries_text = String(data.get('surgeries') ?? '')
-			.split(/\r?\n/)
-			.map((line) => line.trim())
-			.filter(Boolean)
-			.join(', ');
-
-		await db.query('DELETE FROM allergies WHERE donor_id = ?', [donor_id]);
-		await db.query('DELETE FROM surgeries WHERE donor_id = ?', [donor_id]);
-
-		if (allergies_text) {
-			await db.query(
-				'INSERT INTO allergies (donor_id, allergy) VALUES (?, ?)',
-				[donor_id, allergies_text]
-			);
-		}
-
-		if (surgeries_text) {
-			await db.query(
-				'INSERT INTO surgeries (donor_id, surgery) VALUES (?, ?)',
-				[donor_id, surgeries_text]
-			);
-		}
+        await db.query('INSERT INTO ?? (donor_id, ??) VALUES (?, ?)',
+            [table_name, col_name, donor_id, field]);
 
 		return { success: true };
-	}
-} satisfies Actions;
+    },
 
-// async functionloadText() {
-//     try {
-//         const response = await fetch('');
-//     }
-// }
+	deleteMedical: async ({ request, params }) => {
+    	const data = await request.formData();
+    	const donor_id = String(data.get('donor_id') ?? params.donor ?? '').trim();
+        const table_name = String(data.get('table_name') ?? params.donor ?? '').trim();
+        const col_name = String(data.get('col_name') ?? params.donor ?? '').trim();
+        const field = String(data.get('field') ?? params.donor ?? '').trim();
+
+        await db.query('DELETE FROM ?? WHERE donor_id = ? AND ?? = ?',
+            [table_name, donor_id, col_name, field]);
+
+        return { success: true };
+    }
+} satisfies Actions;
