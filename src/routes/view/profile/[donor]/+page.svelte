@@ -69,14 +69,15 @@
                 not unqiue, can assign multiple inputs to one variable
                 e.g. every input of a checklist can have different ids, but gets
                     settled to 1 variable in the script itself -->
+		<input type="hidden" name="donor_id" value={donor.donor_id} />
 
         <div>
-            <label for="allergies">Allergies (separate by line)</label><br />
+            <label for="allergies">Insert Allergies (separate by line)</label><br />
             <textarea id="allergies" name="allergies" bind:value={allergyText} rows="5", cols="40"></textarea>
         </div>
 
         <div>
-            <label for="surgeries">Surgeries (separate by line)</label><br />
+            <label for="surgeries">Insert Surgeries (separate by line)</label><br />
             <textarea id="surgeries" name="surgeries" bind:value={surgeryText} rows="5", cols="40"></textarea>
         </div>
 
