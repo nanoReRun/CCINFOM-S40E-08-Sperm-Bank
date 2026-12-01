@@ -1,4 +1,6 @@
 <script>
+    import RecordSelector from '../components/RecordSelector.svelte';
+
     const INPUT = {
         PENDING: 'pending',
         DONATIONS: 'donations',
@@ -8,19 +10,15 @@
 
     let { data, form } = $props(); // sql results from server
 
-    const donations = $derived(form?.donations ?? data.donations);
-    const requests = $derived(form?.requests ?? data.requests);
-    const donations_fields = $derived(
-        form?.donations_fields ?? data.donations_fields
-    );
-    const requests_fields = $derived(
-        form?.requests_fields ?? data.requests_fields
-    );
+    const donations = $derived(form.donations);
+    const requests = $derived(form.requests);
+    // swap keys with values
+    const donations_fields = $derived(form.donations_fields);
+    $inspect(donations, donations_fields);
+    const requests_fields = $derived(form.requests_fields);
 
     const DATE_LIMIT = new Date(Date.now);
 </script>
-
-<a href="../">Back</a><br />
 
 <form method="POST">
     <div>
@@ -55,19 +53,10 @@
         }
     </style>
     <div class="container">
-        {#each donations_fields as col}
-            <div class="header-cell">{col}</div>
-        {/each}
-        {#each donations as row}
-            <div>{row.donor_id}</div>
-            <div>{row.donor_name}</div>
-            <div>{row.gender}</div>
-            <div>{row.total_donations}</div>
-            <div>{row.total_volume}</div>
-            <div>{row.average_volume}</div>
-            <div>{row.average_sperm_motility}</div>
-            <div>{row.average_sperm_concentration}</div>
-        {/each}
+        <RecordSelector
+            resultset={{ data: donations, fields: donations_fields }}
+            id_name="donor_id"
+        />
     </div>
 {:else if input_type === INPUT.REQUESTS}
     <style>
@@ -79,16 +68,9 @@
         }
     </style>
     <div class="container">
-        {#each requests_fields as col}
-            <div class="header-cell">{col}</div>
-        {/each}
-        {#each requests as row}
-            <div>{row.donor_id}</div>
-            <div>{row.donor_name}</div>
-            <div>{row.total_requests}</div>
-            <div>{row.total_ici}</div>
-            <div>{row.total_iui}</div>
-            <div>{row.total_ivf}</div>
-        {/each}
+        <RecordSelector
+            resultset={{ data: requests, fields: requests_fields }}
+            id_name="donor_id"
+        />
     </div>
 {/if}

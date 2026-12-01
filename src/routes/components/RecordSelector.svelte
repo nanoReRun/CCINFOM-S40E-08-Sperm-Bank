@@ -1,13 +1,17 @@
 <script lang="ts">
     import Row from './Row.svelte';
     import '../global.css';
-    let { resultset, table_name, id_name } = $props();
+    let { resultset, id_name } = $props();
 
     // separating records and fields
     let records = $derived(resultset.data);
     let fields = $derived(resultset.fields);
+    $inspect(records, fields);
 
     let cols = $derived(Object.keys(fields ?? []).length + 1);
+
+    $inspect(Object.keys(records[0]).length);
+    $inspect(cols);
 
     function intoHeader(names: string[]) {
         names.pop();
@@ -54,7 +58,6 @@
                 minmax(0, 1fr)
             );
         padding: 5px;
-        outline: 1px solid var(--clr-black);
         scrollbar-gutter: stable;
     }
 
