@@ -84,44 +84,65 @@
 </script>
 
 <form method="POST" action="?/submitRequest">
-    <div>
-        <p>Donor:</p>
-        {#if USE_DEBUG === true}
-            <DropdownSelect rows={DEBUG_ROWS_D} name="donor_id" />
-        {:else}
-            <DropdownSelect rows={donor_data} name="donor_id" />
-        {/if}
-        <br />
+    <div class="inputs">
+        <div class="input-subsection">
+            <div>
+                <text>Donor:</text>
+                {#if USE_DEBUG === true}
+                    <DropdownSelect rows={DEBUG_ROWS_D} name="donor_id" />
+                {:else}
+                    <DropdownSelect rows={donor_data} name="donor_id" />
+                {/if}
+                <br />
+            </div>
+        </div>
+
+        <div class="input-subsection">
+            <div>
+                <text>Recipient:</text>
+                {#if USE_DEBUG === true}
+                    <DropdownSelect rows={DEBUG_ROWS_R} name="recipient_id" />
+                {:else}
+                    <DropdownSelect rows={recipient_data} name="recipient_id" />
+                {/if}
+                <br />
+
+                <br />
+            </div>
+        </div>
+
+        <div class="input-subsection">
+            <div>
+                <label for="insemination-type">Insemination Type</label><br />
+                <select
+                    required
+                    id="insemination-type"
+                    name="insemination_type"
+                >
+                    <option value="">--Choose an option--</option>
+                    <option value="ici">ICI</option>
+                    <option value="iui">IUI</option>
+                    <option value="ivf">IVF</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- NOTE THAT STATUS IS AUTOMATICALLY SET TO PENDING -->
+
+        <div class="input-subsection">
+            <div>
+                <label for="request-date">Request Date</label><br />
+                <input
+                    required
+                    type="date"
+                    id="request-date"
+                    name="request_date"
+                />
+            </div>
+        </div>
     </div>
 
-    <div>
-        <p>Recipient:</p>
-        {#if USE_DEBUG === true}
-            <DropdownSelect rows={DEBUG_ROWS_R} name="recipient_id" />
-        {:else}
-            <DropdownSelect rows={recipient_data} name="recipient_id" />
-        {/if}
-        <br />
-
-        <br />
+    <div class="input-endbuttons">
+        <input required type="submit" id="submit_request" value="Submit" />
     </div>
-
-    <div>
-        <label for="insemination-type">Insemination Type</label><br />
-        <select required id="insemination-type" name="insemination_type">
-            <option value="">--Choose an option--</option>
-            <option value="ici">ICI</option>
-            <option value="iui">IUI</option>
-            <option value="ivf">IVF</option>
-        </select>
-    </div>
-
-    <!-- NOTE THAT STATUS IS AUTOMATICALLY SET TO PENDING -->
-
-    <div>
-        <label for="request-date">Request Date</label><br />
-        <input required type="date" id="request-date" name="request_date" />
-    </div>
-
-    <input required type="submit" id="submit_request" value="Submit" />
 </form>

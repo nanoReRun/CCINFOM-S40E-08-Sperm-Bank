@@ -58,6 +58,7 @@
                 minmax(0, 1fr)
             );
         padding: 5px;
+        outline: 1px solid var(--clr-black);
         scrollbar-gutter: stable;
     }
 

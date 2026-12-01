@@ -10,12 +10,12 @@
 
     let { data, form } = $props(); // sql results from server
 
-    const donations = $derived(form.donations);
-    const requests = $derived(form.requests);
+    const donations = $derived(form?.donations);
+    const requests = $derived(form?.requests);
     // swap keys with values
-    const donations_fields = $derived(form.donations_fields);
+    const donations_fields = $derived(form?.donations_fields);
     $inspect(donations, donations_fields);
-    const requests_fields = $derived(form.requests_fields);
+    const requests_fields = $derived(form?.requests_fields);
 
     const DATE_LIMIT = new Date(Date.now);
 </script>

@@ -80,7 +80,6 @@
     let { donor_data } = $props();
 </script>
 
-<!-- TODO: match names to that of the database columns -->
 <form method="POST" action="?/submitVial">
     <!-- learnign attributes for the first time lol dumping my notes here -->
     <!--
@@ -95,49 +94,62 @@
                      settled to 1 variable in the script itself
 
     -->
-    <div>
-        <p>Donor:</p>
+    <div class="inputs">
+        <div class="input-subsection">
+            <div>
+                <text> Donor: </text>
 
-        <!-- if debug, use sample data. otherwise, use actual data -->
-        {#if USE_DEBUG}
-            <DropdownSelect rows={DEBUG_ROWS} name="donor_id" />
-        {:else}
-            <DropdownSelect rows={donor_data} name="donor_id" />
-        {/if}
-        <br />
+                <!-- if debug, use sample data. otherwise, use actual data -->
+                {#if USE_DEBUG}
+                    <DropdownSelect rows={DEBUG_ROWS} name="donor_id" />
+                {:else}
+                    <DropdownSelect rows={donor_data} name="donor_id" />
+                {/if}
+            </div>
+
+            <div>
+                <label for="donation-date">Donation Date</label><br />
+                <input
+                    required
+                    type="date"
+                    id="donation-date"
+                    name="donation_date"
+                />
+            </div>
+        </div>
+
+        <div class="input-subsection">
+            <div>
+                <label for="sperm-motility"
+                    >Sperm Motility (in percentage %)</label
+                ><br />
+                <input
+                    required
+                    type="number"
+                    id="sperm-motility"
+                    name="sperm_motility"
+                />
+            </div>
+
+            <div>
+                <label for="sperm-concentration"
+                    >Sperm Concentration (in million/mL)</label
+                ><br />
+                <input
+                    type="number"
+                    id="sperm-concentration"
+                    name="sperm_concentration"
+                />
+            </div>
+
+            <div>
+                <label for="volume">Volume in vial (in mL)</label><br />
+                <input required type="number" id="volume" name="volume" />
+            </div>
+        </div>
     </div>
 
-    <div>
-        <label for="donation-date">Donation Date</label><br />
-        <input required type="date" id="donation-date" name="donation_date" />
+    <div class="input-endbuttons">
+        <input required type="submit" id="submit_vial" value="Submit" />
     </div>
-
-    <div>
-        <label for="sperm-motility">Sperm Motility (in percentage %)</label><br
-        />
-        <input
-            required
-            type="number"
-            id="sperm-motility"
-            name="sperm_motility"
-        />
-    </div>
-
-    <div>
-        <label for="sperm-concentration"
-            >Sperm Concentration (in million/mL)</label
-        ><br />
-        <input
-            type="number"
-            id="sperm-concentration"
-            name="sperm_concentration"
-        />
-    </div>
-
-    <div>
-        <label for="volume">Volume in vial (in mL)</label><br />
-        <input required type="number" id="volume" name="volume" />
-    </div>
-
-    <input required type="submit" id="submit_vial" value="Submit" />
 </form>

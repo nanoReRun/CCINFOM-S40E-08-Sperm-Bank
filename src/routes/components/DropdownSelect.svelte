@@ -54,7 +54,7 @@
 </script>
 
 <div id="myDropdown" class="dropdown" onfocusout={() => (menu_open = false)}>
-    <Searchbar name={name} bind:input_str on:input={handleInput} />
+    <Searchbar {name} bind:input_str on:input={handleInput} />
     <!-- MENU -->
     {#if filteredItems.length > 0}
         <div class="dropdown-content" class:show={!menu_open}>
